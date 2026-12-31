@@ -70,9 +70,9 @@
 
     /* Glassmorphism card styling matching mockup */
     .glass-card {
-      background: rgba(20, 26, 36, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      background: rgba(20, 26, 36, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
@@ -121,12 +121,6 @@
       100% { transform: scaleY(1.35); }
     }
 
-    /* Smooth carousel slide transitions */
-    .carousel-track {
-      display: flex;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
     /* Toggle switch styling */
     .toggle-checkbox:checked + .toggle-label {
       background-color: #16a34a;
@@ -151,25 +145,27 @@
 
   <!-- Fixed Floating & Sliding Car-Only Background Slideshow (cycles every 2.8s) -->
   <div class="bg-slider" aria-hidden="true">
-    <div id="bgSlide0" class="bg-slide active" style="background-image: url('car1.jpg'), linear-gradient(135deg, #2b0f14 0%, #101722 55%, #0c111a 100%);"></div>
-    <div id="bgSlide1" class="bg-slide" style="background-image: url('car2.jpg'), linear-gradient(135deg, #101a28 0%, #2b0f14 55%, #0c111a 100%);"></div>
+    <div id="bgSlide0" class="bg-slide active" style="background-image: url('Image (6).jpg'), linear-gradient(135deg, #2b0f14 0%, #101722 55%, #0c111a 100%);"></div>
+    <div id="bgSlide1" class="bg-slide" style="background-image: url('Image (8).jpg'), linear-gradient(135deg, #101a28 0%, #2b0f14 55%, #0c111a 100%);"></div>
+    <div id="bgSlide2" class="bg-slide" style="background-image: url('Image (11).jpg'), linear-gradient(135deg, #2b0f14 0%, #101722 55%, #0c111a 100%);"></div>
+    <div id="bgSlide3" class="bg-slide" style="background-image: url('image (12).jpg'), linear-gradient(135deg, #101a28 0%, #2b0f14 55%, #0c111a 100%);"></div>
+    <div id="bgSlide4" class="bg-slide" style="background-image: url('Image (13).jpg'), linear-gradient(135deg, #2b0f14 0%, #101722 55%, #0c111a 100%);"></div>
     <div class="bg-overlay"></div>
   </div>
 
-  <!-- Main Mobile-First App Container -->
-  <main class="relative z-10 w-full max-w-[440px] mx-auto px-4 pt-5 pb-10 flex flex-col gap-3.5">
+  <!-- Main Mobile-First App Container (max-width 430px) -->
+  <main class="relative z-10 w-full max-w-[430px] mx-auto px-3.5 pt-5 pb-10 flex flex-col gap-3.5">
 
     <!-- 1) Top Header Bar -->
-    <header class="flex items-center justify-between py-1">
+    <header class="flex items-center justify-between py-1 px-0.5">
       <div class="flex items-center gap-2.5 min-w-0">
-        <!-- Sparkle Icon -->
         <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-sky-500/15 border border-sky-400/25 text-sky-400 shrink-0">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2L14.2 8.2L20.5 10L14.2 11.8L12 18L9.8 11.8L3.5 10L9.8 8.2L12 2Z" />
             <path d="M19 15L19.9 17.5L22.5 18.2L19.9 19L19 21.5L18.1 19L15.5 18.2L18.1 17.5L19 15Z" opacity="0.8"/>
           </svg>
         </span>
-        <h1 class="text-[17px] font-extrabold tracking-wide text-white truncate">
+        <h1 class="text-[16.5px] font-extrabold tracking-wide text-white truncate">
           PARTHIB'S BMW ASSISTANT
         </h1>
       </div>
@@ -179,89 +175,91 @@
     </header>
 
     <!-- 2) Status Hero Card -->
-    <section class="glass-card relative rounded-2xl overflow-hidden min-h-[118px] flex flex-col justify-between p-4">
-      <!-- Subtle car-only background image -->
+    <section class="glass-card relative rounded-2xl overflow-hidden min-h-[116px] flex flex-col justify-between p-4">
+      <!-- Right-side blended preview of Image (6).jpg -->
       <div
-        id="heroBgImg"
-        class="absolute inset-0 bg-cover bg-center opacity-55 transition-all duration-700"
-        style="background-image: url('car1.jpg'), linear-gradient(120deg, #1b2432 0%, #5e1720 100%);"
+        class="absolute right-0 top-0 bottom-0 w-[62%] bg-cover bg-center opacity-90"
+        style="background-image: url('Image (6).jpg');"
       ></div>
-      <div class="absolute inset-0 bg-gradient-to-r from-[#0e131d]/95 via-[#0e131d]/75 to-[#0e131d]/25"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#131924] via-[#131924]/88 to-transparent"></div>
 
       <div class="relative z-10 flex items-start justify-between">
         <div>
-          <p class="text-[15px] font-bold text-white tracking-tight">BMW 182-G-3382 <span class="text-emerald-400">•</span> Connected</p>
-          <p class="text-[11px] text-slate-300/85 mt-0.5">Melbourne Red • 1 Series</p>
+          <p class="text-[15px] font-bold text-white tracking-tight">BMW 182-G-3382 <span class="text-emerald-400">·</span> Connected</p>
         </div>
       </div>
 
-      <div class="relative z-10 mt-5">
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold text-emerald-300 bg-emerald-950/80 border border-emerald-500/35 backdrop-blur-md">
+      <div class="relative z-10 mt-7">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold text-emerald-300 bg-emerald-950/85 border border-emerald-500/35 backdrop-blur-md">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          Ready to drive • Bluetooth Connected
+          Ready to drive · Bluetooth Connected
         </span>
       </div>
     </section>
 
-    <!-- 3) Car-Only Photo Carousel -->
-    <section class="relative rounded-2xl overflow-hidden border border-white/10 shadow-xl bg-slate-900/70">
-      <div id="carouselTrack" class="carousel-track">
-        <!-- Slide 1: Car Only -->
-        <div class="min-w-full relative h-[185px]">
-          <img
-            src="car1.jpg"
-            alt="Melbourne Red BMW 182-G-3382 on Galway Coast"
-            class="w-full h-full object-cover object-center"
-            onerror="this.onerror=null; this.src='https://placehold.co/800x400/18202c/ef4444?text=BMW+182-G-3382+%E2%80%A2+Galway+Coast';"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/15"></div>
+    <!-- 3) Car Photo Carousel (5 car-only images with peeking left/right edges) -->
+    <section class="flex flex-col gap-2">
+      <div class="relative flex items-center justify-center w-full overflow-hidden rounded-2xl h-[188px]">
+        <!-- Peeking Left Slide -->
+        <div class="absolute -left-[86%] top-2 bottom-2 w-[90%] rounded-2xl overflow-hidden opacity-45 border border-white/10 pointer-events-none">
+          <img id="peekLeftImg" src="Image (13).jpg" alt="" class="w-full h-full object-cover object-center" />
         </div>
-        <!-- Slide 2: Car Only -->
-        <div class="min-w-full relative h-[185px]">
+
+        <!-- Center Active Slide -->
+        <div class="relative z-10 w-[92%] h-full rounded-2xl overflow-hidden border border-white/12 shadow-2xl bg-slate-900">
           <img
-            src="car2.jpg"
-            alt="Melbourne Red BMW 182-G-3382 on damp dusk road"
-            class="w-full h-full object-cover object-center"
-            onerror="this.onerror=null; this.src='https://placehold.co/800x400/121926/ef4444?text=BMW+182-G-3382+%E2%80%A2+Dusk+Drive';"
+            id="activeCarouselImg"
+            src="Image (6).jpg"
+            alt="Melbourne Red BMW 182-G-3382"
+            class="w-full h-full object-cover object-center transition-opacity duration-500"
+            onerror="this.onerror=null; this.src='https://placehold.co/800x400/18202c/ef4444?text=BMW+182-G-3382';"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/15"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15"></div>
+
+          <!-- Bottom-left Location Pill -->
+          <div class="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/65 border border-white/15 backdrop-blur-md text-[11px] font-medium text-white">
+            <svg class="w-3 h-3 text-red-400" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+            </svg>
+            <span id="carouselBadge">Galway Coast · 15:41</span>
+          </div>
+
+          <!-- Left / Right Chevron Arrows -->
+          <button
+            id="prevSlideBtn"
+            type="button"
+            aria-label="Previous car photo"
+            class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 border border-white/15 text-white flex items-center justify-center backdrop-blur-sm transition active:scale-95"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <button
+            id="nextSlideBtn"
+            type="button"
+            aria-label="Next car photo"
+            class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 border border-white/15 text-white flex items-center justify-center backdrop-blur-sm transition active:scale-95"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Peeking Right Slide -->
+        <div class="absolute -right-[86%] top-2 bottom-2 w-[90%] rounded-2xl overflow-hidden opacity-45 border border-white/10 pointer-events-none">
+          <img id="peekRightImg" src="Image (8).jpg" alt="" class="w-full h-full object-cover object-center" />
         </div>
       </div>
 
-      <!-- Location / Time Badge -->
-      <div class="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 border border-white/15 backdrop-blur-md text-[11px] font-medium text-white">
-        <svg class="w-3 h-3 text-red-400" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
-        </svg>
-        <span id="carouselBadge">Galway Coast</span>
-      </div>
-
-      <!-- Left / Right Carousel Arrows -->
-      <button
-        id="prevSlideBtn"
-        type="button"
-        aria-label="Previous car photo"
-        class="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 border border-white/15 text-white flex items-center justify-center backdrop-blur-sm transition active:scale-95"
-      >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-        </svg>
-      </button>
-      <button
-        id="nextSlideBtn"
-        type="button"
-        aria-label="Next car photo"
-        class="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 border border-white/15 text-white flex items-center justify-center backdrop-blur-sm transition active:scale-95"
-      >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-        </svg>
-      </button>
-
-      <!-- Pagination Dots -->
-      <div class="absolute bottom-3 right-3 z-10 flex items-center gap-1.5">
+      <!-- 5 Pagination Dots Underneath -->
+      <div class="flex items-center justify-center gap-1.5 pt-0.5" id="carouselDots">
         <button type="button" data-dot="0" aria-label="Slide 1" class="carousel-dot w-5 h-1.5 rounded-full bg-white transition-all"></button>
-        <button type="button" data-dot="1" aria-label="Slide 2" class="carousel-dot w-1.5 h-1.5 rounded-full bg-white/45 transition-all"></button>
+        <button type="button" data-dot="1" aria-label="Slide 2" class="carousel-dot w-1.5 h-1.5 rounded-full bg-white/40 transition-all"></button>
+        <button type="button" data-dot="2" aria-label="Slide 3" class="carousel-dot w-1.5 h-1.5 rounded-full bg-white/40 transition-all"></button>
+        <button type="button" data-dot="3" aria-label="Slide 4" class="carousel-dot w-1.5 h-1.5 rounded-full bg-white/40 transition-all"></button>
+        <button type="button" data-dot="4" aria-label="Slide 5" class="carousel-dot w-1.5 h-1.5 rounded-full bg-white/40 transition-all"></button>
       </div>
     </section>
 
@@ -301,7 +299,7 @@
           <circle cx="12" cy="12" r="9"/>
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/>
         </svg>
-        <span id="voiceStatusText">Step 1 of 3 • Ready: Tap to start</span>
+        <span id="voiceStatusText">Step 1 of 3 · Ready: Tap to start</span>
       </div>
     </section>
 
@@ -329,7 +327,7 @@
         <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 2L1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/>
         </svg>
-        <span id="weatherWarning">No active warnings for County Galway • Settled conditions</span>
+        <span id="weatherWarning">No active warnings for County Galway · Settled conditions</span>
       </div>
 
       <!-- Weather Actions -->
@@ -357,7 +355,7 @@
       </div>
     </section>
 
-    <!-- 6) Saved Destinations 2-Column Grid + Quick Launch -->
+    <!-- 6) Saved Destinations 2-Column Grid + Quick Launch + Manage Toggle -->
     <section class="glass-card rounded-2xl p-4 flex flex-col gap-3">
       <div class="grid grid-cols-2 gap-2.5" id="destinationsGrid">
         <button type="button" data-dest="Home" data-code="H91-T8W3" class="dest-btn text-left p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center gap-2.5 transition active:scale-[0.98]">
@@ -433,16 +431,16 @@
           Open Google Maps
         </button>
       </div>
-    </section>
 
-    <!-- Manage Saved Destinations Toggle Row -->
-    <section class="glass-card rounded-2xl px-4 py-3 flex items-center justify-between">
-      <span class="text-[12px] font-medium text-slate-300">Manage saved destinations</span>
-      <div class="relative inline-flex items-center">
-        <input id="manageToggle" type="checkbox" class="toggle-checkbox sr-only" />
-        <label for="manageToggle" class="toggle-label w-10 h-5.5 h-[22px] bg-slate-600/70 rounded-full cursor-pointer transition-colors relative block p-[2px]">
-          <span class="toggle-dot block w-[18px] h-[18px] bg-white rounded-full shadow transition-transform"></span>
-        </label>
+      <!-- Manage Saved Destinations Toggle Row -->
+      <div class="flex items-center justify-between pt-2 mt-0.5 border-t border-white/10">
+        <span class="text-[12px] font-medium text-slate-300">Manage saved destinations</span>
+        <div class="relative inline-flex items-center">
+          <input id="manageToggle" type="checkbox" class="toggle-checkbox sr-only" />
+          <label for="manageToggle" class="toggle-label w-10 h-[22px] bg-slate-600/70 rounded-full cursor-pointer transition-colors relative block p-[2px]">
+            <span class="toggle-dot block w-[18px] h-[18px] bg-white rounded-full shadow transition-transform"></span>
+          </label>
+        </div>
       </div>
     </section>
 
@@ -480,57 +478,69 @@
       // ---------- Speech Synthesis Helper ----------
       function speakText(text) {
         try {
-          if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance(text);
-            utter.rate = 1.0;
-            utter.pitch = 1.0;
-            window.speechSynthesis.speak(utter);
-          }
+          if (!('speechSynthesis' in window)) return;
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = 'en-IE';
+          utterance.rate = 1;
+          utterance.pitch = 1;
+          window.speechSynthesis.speak(utterance);
         } catch (err) {
           console.warn('Speech synthesis unavailable:', err);
         }
       }
 
+      // ---------- Car-Only Image Dataset (NO people; Image (7).jpg excluded) ----------
+      const carSlides = [
+        { src: 'Image (6).jpg', label: 'Salthill Street · Galway' },
+        { src: 'Image (8).jpg', label: 'Front View · 182-G-3382' },
+        { src: 'Image (11).jpg', label: 'Mountain Pass · Galway' },
+        { src: 'image (12).jpg', label: 'Galway Coast · 182-G-3382' },
+        { src: 'Image (13).jpg', label: 'Dusk Road · Galway' }
+      ];
+
       // ---------- 1) Fixed Background Slideshow (every 2.8 seconds) ----------
       const bgSlides = [
         document.getElementById('bgSlide0'),
-        document.getElementById('bgSlide1')
+        document.getElementById('bgSlide1'),
+        document.getElementById('bgSlide2'),
+        document.getElementById('bgSlide3'),
+        document.getElementById('bgSlide4')
       ];
-      const heroBgImg = document.getElementById('heroBgImg');
-      const bgImageUrls = ['car1.jpg', 'car2.jpg'];
       let bgIndex = 0;
 
       setInterval(() => {
         bgSlides[bgIndex].classList.remove('active');
         bgIndex = (bgIndex + 1) % bgSlides.length;
         bgSlides[bgIndex].classList.add('active');
-        if (heroBgImg) {
-          heroBgImg.style.backgroundImage = `url('${bgImageUrls[bgIndex]}'), linear-gradient(120deg, #1b2432 0%, #5e1720 100%)`;
-        }
       }, 2800);
 
-      // ---------- 2) Car-Only Photo Carousel ----------
-      const carouselTrack = document.getElementById('carouselTrack');
+      // ---------- 2) Car-Only Photo Carousel (with peeking left/right edges) ----------
+      const activeCarouselImg = document.getElementById('activeCarouselImg');
+      const peekLeftImg = document.getElementById('peekLeftImg');
+      const peekRightImg = document.getElementById('peekRightImg');
       const carouselBadge = document.getElementById('carouselBadge');
       const dots = document.querySelectorAll('.carousel-dot');
-      const slideMeta = [
-        'Galway Coast',
-        'Galway Dusk Drive'
-      ];
       let currentSlide = 0;
 
       function updateCarousel(index) {
-        currentSlide = (index + slideMeta.length) % slideMeta.length;
-        carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
-        carouselBadge.textContent = slideMeta[currentSlide];
+        const total = carSlides.length;
+        currentSlide = (index + total) % total;
+        const leftIndex = (currentSlide - 1 + total) % total;
+        const rightIndex = (currentSlide + 1) % total;
+
+        activeCarouselImg.src = carSlides[currentSlide].src;
+        peekLeftImg.src = carSlides[leftIndex].src;
+        peekRightImg.src = carSlides[rightIndex].src;
+        carouselBadge.textContent = carSlides[currentSlide].label;
+
         dots.forEach((dot, i) => {
           if (i === currentSlide) {
-            dot.classList.remove('w-1.5', 'bg-white/45');
+            dot.classList.remove('w-1.5', 'bg-white/40');
             dot.classList.add('w-5', 'bg-white');
           } else {
             dot.classList.remove('w-5', 'bg-white');
-            dot.classList.add('w-1.5', 'bg-white/45');
+            dot.classList.add('w-1.5', 'bg-white/40');
           }
         });
       }
@@ -543,6 +553,9 @@
 
       // Auto-slide the car-only photo carousel every 2.8 seconds
       setInterval(() => updateCarousel(currentSlide + 1), 2800);
+
+      // ---------- 3) Animated Audio Waveform Bars ----------
+      const waveformContainer = document.getElementById('waveformContainer');
       const barHeights = [6, 8, 12, 7, 15, 19, 10, 22, 14, 24, 18, 11, 20, 25, 16, 9, 21, 14, 10, 16, 8, 12, 6];
       barHeights.forEach((h, i) => {
         const bar = document.createElement('span');
