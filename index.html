@@ -41,12 +41,12 @@ main{max-width:620px;margin:auto;padding:20px 16px calc(36px + env(safe-area-ins
 </main>
 <script>
 const $=id=>document.getElementById(id);
-const PLACE_NAMES=["Home","Spiced Barna","Your-stop","Your-stop 2","Ericsson Campus","City Centre"];
+const PLACE_NAMES=["Home","Spiced Barna","Stop","Stop 2","Ericsson Campus","City Centre"];
 const DEFAULT_PLACES={
   "Home":"H91-T8W3",
   "Spiced Barna":"H91-Y326",
-  "Your-stop":"H91-A588",
-  "Your-stop 2":"H91-YHH0",
+  "Stop":"H91-A588",
+  "Stop 2":"H91-YHH0",
   "Ericsson Campus":"N37-PV44",
   "City Centre":"Eyre Square, Galway"
 };
@@ -56,6 +56,8 @@ let places={};let latestBriefing="";let currentCoords=null;let currentCounty="";
 function loadPlaces(){
   try{places=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}catch(e){places={}}
   let changed=false;
+  if(places["Your-stop"]&&!places["Stop"]){places["Stop"]=places["Your-stop"];delete places["Your-stop"];changed=true;}
+  if(places["Your-stop 2"]&&!places["Stop 2"]){places["Stop 2"]=places["Your-stop 2"];delete places["Your-stop 2"];changed=true;}
   PLACE_NAMES.forEach(n=>{
     if(typeof places[n]!=="string"||!places[n].trim()){
       places[n]=DEFAULT_PLACES[n]||"";
@@ -194,7 +196,7 @@ function askDestinationStep(){
   voiceStep=3;
   const q="Where would you like to go?";
   updateVoiceUI("Step 3 of 3 · Destination",q,"","speaking","Speaking…",false);
-  $("voiceStatus").textContent="Say a saved destination such as Home, Spiced Barna, Your-stop, Your-stop 2, Ericsson Campus, or City Centre.";
+  $("voiceStatus").textContent="Say a saved destination (Home, Spiced Barna, Stop, Stop 2, Ericsson Campus, City Centre) or just say \"Maps\".";
   speakText(q,()=>{if(voiceActive)attemptListen()});
 }
 
@@ -261,8 +263,8 @@ function matchSavedDestination(transcript){
     if(norm===n||norm.includes(n)||n.includes(norm)&&norm.length>=4)return name;
   }
   // Common spoken aliases
-  if(/\byour stop two\b|\byour stop 2\b|\bstop two\b|\bstop 2\b/.test(norm))return "Your-stop 2";
-  if(/\byour stop\b|\bstop one\b|\bstop 1\b/.test(norm))return "Your-stop";
+  if(/\bstop two\b|\bstop 2\b|\bstop to\b|\byour stop two\b|\byour stop 2\b/.test(norm))return "Stop 2";
+  if(/\bstop one\b|\bstop 1\b|\bstop\b|\byour stop\b/.test(norm))return "Stop";
   if(/\bbarna\b|\bspiced\b/.test(norm))return "Spiced Barna";
   if(/\bericsson\b|\bcampus\b/.test(norm))return "Ericsson Campus";
   if(/\bcity centre\b|\bcity center\b|\beyre square\b|\bgalway city\b/.test(norm))return "City Centre";
@@ -276,13 +278,11 @@ function handleVoiceTranscript(raw){
 
   if(voiceStep===1){
     if(/\b(yes|yeah|yep|sure|please|read|go ahead|okay|ok)\b/.test(text)){
-      voiceActive=false;
-      voiceStep=0;
       const briefing=latestBriefing||"Weather briefing is still loading. Please try Refresh weather.";
-      updateVoiceUI("Done · Weather",briefing,`Heard: "${raw}"`,"speaking","Reading weather briefing…",false);
-      $("voiceStatus").textContent="Reading the latest weather briefing, then finishing.";
+      updateVoiceUI("Step 1 of 3 · Reading Weather",briefing,`Heard: "${raw}"`,"speaking","Reading weather briefing…",false);
+      $("voiceStatus").textContent="Reading the latest weather briefing, then asking about Spotify or Google Maps.";
       speakText(briefing,()=>{
-        updateVoiceUI("Finished","Weather briefing complete.",`Heard: "${raw}"`,"","Done",false);
+        if(voiceActive)askAppStep();
       });
       return;
     }
@@ -311,10 +311,15 @@ function handleVoiceTranscript(raw){
   }
 
   if(voiceStep===3){
-    const matched=matchSavedDestination(raw);
+    const isJustMaps=/\b(just maps?|google maps?|maps?|open maps?)\b/.test(text);
+    const matched=isJustMaps?null:matchSavedDestination(raw);
     voiceActive=false;
     voiceStep=0;
-    if(matched){
+    if(isJustMaps){
+      updateVoiceUI("Done · Google Maps","Opening Google Maps…",`Heard: "${raw}"`,"","Opening Google Maps",false);
+      $("voiceStatus").textContent="Opening Google Maps without a preset destination.";
+      openGoogleMaps();
+    }else if(matched){
       updateVoiceUI("Done · Google Maps",`Opening Google Maps to ${matched} (${places[matched]||DEFAULT_PLACES[matched]})…`,`Heard: "${raw}"`,"","Opening Google Maps",false);
       $("voiceStatus").textContent=`Matched saved destination: ${matched}.`;
       navigateTo(matched);
