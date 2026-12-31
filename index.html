@@ -11,13 +11,28 @@
 main{max-width:620px;margin:auto;padding:20px 16px calc(36px + env(safe-area-inset-bottom))}header{text-align:center;padding:12px 0 16px}.mark{width:58px;height:58px;border:1px solid #596272;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;font-size:28px}h1{font-size:20px;letter-spacing:1.2px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:7px}
 .welcome,.panel{background:linear-gradient(145deg,#252c37,#191e26);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0}.welcome{text-align:center}.welcome small{color:var(--muted);letter-spacing:1px;text-transform:uppercase}.welcome h2{font-size:26px;margin:9px 0 5px}.welcome p{color:var(--muted);margin:0;font-size:14px}
 .section{margin-top:22px}.section h3{font-size:14px;color:#dce2eb;letter-spacing:.8px;text-transform:uppercase;margin:0 0 11px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px 12px;color:#fff;min-height:86px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;width:100%;font:inherit}.tile:active,.action:active{transform:scale(.985)}.ico{font-size:22px}.tile strong{font-size:14px}.tile span:last-child{font-size:12px;color:var(--muted)}
-.weather-top{display:flex;align-items:center;gap:14px}.weather-icon{font-size:42px}.temp{font-size:34px;font-weight:750}.muted{color:var(--muted);font-size:13px}.weather-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}.metric{background:#11161d;border:1px solid var(--line);border-radius:12px;padding:10px}.metric b{display:block;font-size:17px;margin-top:4px}.alert{border-radius:12px;padding:12px;margin-top:12px;background:#202a24;border:1px solid #3d7055;font-size:13px;line-height:1.45}.alert.warn{background:#302819;border-color:#84652f}.alert.danger{background:#321f22;border-color:#8c424b}.action{border:0;border-radius:12px;padding:12px 14px;background:#303a48;border:1px solid #485467;color:#fff;font-weight:700;cursor:pointer;font-size:14px}.action.primary{background:var(--accent);border-color:var(--accent)}.action.full{width:100%;margin-top:10px}.row{display:flex;gap:9px}.row>*{flex:1}.status{color:var(--muted);font-size:12px;line-height:1.45;margin-top:9px;min-height:16px}
+.weather-top{display:flex;align-items:center;gap:14px}.weather-icon{font-size:42px}.temp{font-size:34px;font-weight:750}.muted{color:var(--muted);font-size:13px}.weather-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}.metric{background:#11161d;border:1px solid var(--line);border-radius:12px;padding:10px}.metric b{display:block;font-size:17px;margin-top:4px}.alert{border-radius:12px;padding:12px;margin-top:12px;background:#202a24;border:1px solid #3d7055;font-size:13px;line-height:1.45}.alert.warn{background:#302819;border-color:#84652f}.alert.danger{background:#321f22;border-color:#8c424b}.action{border:0;border-radius:12px;padding:12px 14px;background:#303a48;border:1px solid #485467;color:#fff;font-weight:700;cursor:pointer;font-size:14px}.action.primary{background:var(--accent);border-color:var(--accent)}.action.listen{background:#1d4e38;border-color:#3d8a64}.action.full{width:100%;margin-top:10px}.row{display:flex;gap:9px}.row>*{flex:1}.status{color:var(--muted);font-size:12px;line-height:1.45;margin-top:9px;min-height:16px}
+.voice-box{background:#11161d;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;text-align:left}.voice-step{font-size:11px;letter-spacing:.9px;text-transform:uppercase;color:var(--muted)}.voice-prompt{font-size:16px;font-weight:650;margin:6px 0 4px}.voice-heard{font-size:13px;color:var(--good);min-height:18px}.voice-state{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#dce2eb;margin-top:6px}.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}.dot.listening{background:var(--good);box-shadow:0 0 0 4px rgba(88,197,138,.25);animation:pulse 1.2s infinite}.dot.speaking{background:var(--warn)}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
 .place-edit{display:grid;grid-template-columns:1fr;gap:5px;margin:10px 0;padding:11px;background:var(--panel);border:1px solid var(--line);border-radius:13px}.place-edit label{font-size:13px;color:#dce2eb}.place-edit input{width:100%;background:#11161d;color:#fff;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:15px}details summary{cursor:pointer;color:#dce2eb;font-weight:650;font-size:14px}.small{font-size:12px;color:var(--muted);line-height:1.5}.footer{border-top:1px solid var(--line);margin-top:25px;padding-top:15px}.pill{display:inline-block;background:#29313d;border:1px solid #414b5b;border-radius:999px;padding:5px 9px;font-size:11px;color:#dce2eb}
 </style>
 </head>
 <body><main>
 <header><div class="mark">✦</div><h1>PARTHIB'S BMW ASSISTANT</h1><div class="sub">Your personal driving companion · Version 0.3</div></header>
 <section class="welcome"><small>BMW CONNECTION COMPANION</small><h2>Welcome, Parthib!</h2><p>Your journey starts here. Drive safely.</p><div style="margin-top:11px"><span class="pill">BMW 18244 · Bluetooth greeting runs separately</span></div></section>
+
+<section class="section"><h3>Voice assistant</h3><div class="panel" style="margin:0">
+<p class="small" style="margin:0">Tap once to start the hands-free prompt flow: Weather → Spotify or Google Maps → Destination.</p>
+<div class="row" style="margin-top:12px"><button class="action primary" id="startVoiceBtn" onclick="startVoiceAssistant()">🎙️ Start Voice Assistant</button><button class="action" id="stopVoiceBtn" onclick="stopVoiceAssistant()" style="display:none;flex:0 0 auto">Stop</button></div>
+<button class="action listen full" id="listenFallbackBtn" onclick="manualListen()" style="display:none">🎤 Listen</button>
+<div class="voice-box" id="voiceBox" style="display:none">
+<div class="voice-step" id="voiceStep">Ready</div>
+<div class="voice-prompt" id="voicePrompt"></div>
+<div class="voice-heard" id="voiceHeard"></div>
+<div class="voice-state"><span class="dot" id="voiceDot"></span><span id="voiceStateText">Idle</span></div>
+</div>
+<div class="status" id="voiceStatus">On iPhone Safari, if automatic listening pauses between questions, tap Listen.</div>
+</div></section>
+
 <section class="section"><h3>Weather briefing</h3><div class="panel" style="margin:0"><div class="weather-top"><div class="weather-icon" id="weatherIcon">🌤️</div><div style="min-width:0"><div class="temp" id="temperature">--°</div><div id="weatherSummary">Getting your local weather…</div><div class="muted" id="weatherPlace">Waiting for location permission</div></div></div><div class="weather-grid"><div class="metric"><span class="muted">Feels like</span><b id="feelsLike">--°</b></div><div class="metric"><span class="muted">Rain chance</span><b id="rainChance">--%</b></div><div class="metric"><span class="muted">Wind</span><b id="windSpeed">-- km/h</b></div></div><div id="weatherAdvice" class="alert">Allow location access to get a briefing for where you are.</div><div id="warnings" class="alert" style="display:none"></div><div class="row" style="margin-top:10px"><button class="action" onclick="refreshWeather()">↻ Refresh weather</button><button class="action" onclick="speakBriefing()">🔊 Speak briefing</button></div><div class="status" id="weatherStatus">Weather requires an internet connection and location permission.</div></div></section>
 <section class="section"><h3>Saved destinations</h3><div id="quickPlaces" class="grid"></div><div class="small" style="margin-top:8px">Tap a destination to open driving directions in Google Maps.</div></section>
 <section class="section"><h3>Quick access</h3><div class="grid"><button class="tile" onclick="openSpotify()"><span class="ico">♫</span><strong>Open Spotify</strong><span>Open Spotify when you want music</span></button><button class="tile" onclick="openGoogleMaps()"><span class="ico">🗺️</span><strong>Open Google Maps</strong><span>Open the map without a destination</span></button></div></section>
@@ -25,12 +40,63 @@ main{max-width:620px;margin:auto;padding:20px 16px calc(36px + env(safe-area-ins
 <div class="footer small">Weather data: Open-Meteo. Official Irish weather warnings: Met Éireann. Forecasts and warnings can change; always follow official instructions and use your judgement. This app is a driving aid, not an emergency alert service. Set destinations and music while parked. The app does not read vehicle data or control BMW iDrive, climate or locks.</div>
 </main>
 <script>
-const $=id=>document.getElementById(id);const PLACE_NAMES=["Home","Spiced Barna","Your-stop","Your-stop 2","Ericsson Campus","City Centre"];const STORAGE_KEY="parthibBMWPlacesV2";let places={};let latestBriefing="";let currentCoords=null;let currentCounty="";
-function loadPlaces(){try{places=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}catch(e){places={}}PLACE_NAMES.forEach(n=>{if(typeof places[n]!=="string")places[n]=""});renderPlaces()}
+const $=id=>document.getElementById(id);
+const PLACE_NAMES=["Home","Spiced Barna","Your-stop","Your-stop 2","Ericsson Campus","City Centre"];
+const DEFAULT_PLACES={
+  "Home":"H91-T8W3",
+  "Spiced Barna":"H91-Y326",
+  "Your-stop":"H91-A588",
+  "Your-stop 2":"H91-YHH0",
+  "Ericsson Campus":"N37-PV44",
+  "City Centre":"Eyre Square, Galway"
+};
+const STORAGE_KEY="parthibBMWPlacesV2";
+let places={};let latestBriefing="";let currentCoords=null;let currentCounty="";
+
+function loadPlaces(){
+  try{places=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}catch(e){places={}}
+  let changed=false;
+  PLACE_NAMES.forEach(n=>{
+    if(typeof places[n]!=="string"||!places[n].trim()){
+      places[n]=DEFAULT_PLACES[n]||"";
+      changed=true;
+    }
+  });
+  if(changed){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(places))}catch(e){}}
+  renderPlaces();
+}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function renderPlaces(){$("quickPlaces").innerHTML="";PLACE_NAMES.forEach((name,i)=>{const b=document.createElement("button");b.className="tile";b.innerHTML=`<span class="ico">${["🏠","📍","⭐","⭐","🏢","🌆"][i]}</span><strong>${escapeHtml(name)}</strong><span>Open in Google Maps</span>`;b.onclick=()=>navigateTo(name);$("quickPlaces").appendChild(b)});$("placesEditor").innerHTML="";PLACE_NAMES.forEach((name,i)=>{const wrap=document.createElement("div");wrap.className="place-edit";const label=document.createElement("label");label.htmlFor="place"+i;label.textContent=name;const input=document.createElement("input");input.id="place"+i;input.placeholder="Enter Eircode or full address";input.value=places[name]||"";input.autocomplete="street-address";wrap.append(label,input);$("placesEditor").appendChild(wrap)})}
-function savePlaces(){PLACE_NAMES.forEach((n,i)=>{const el=$("place"+i);if(el)places[n]=el.value.trim()});localStorage.setItem(STORAGE_KEY,JSON.stringify(places));$("saveStatus").textContent="Saved on this iPhone.";renderPlaces()}
-function navigateTo(name){const d=(places[name]||"").trim();if(!d){$("saveStatus").textContent="Add an Eircode or address for "+name+" in Manage saved destinations first.";document.querySelector("details").open=true;return}const url="comgooglemaps://?daddr="+encodeURIComponent(d)+"&directionsmode=driving";window.location.href=url}
+function renderPlaces(){
+  $("quickPlaces").innerHTML="";
+  PLACE_NAMES.forEach((name,i)=>{
+    const b=document.createElement("button");
+    b.className="tile";
+    const addr=places[name]||"";
+    b.innerHTML=`<span class="ico">${["🏠","📍","⭐","⭐","🏢","🌆"][i]}</span><strong>${escapeHtml(name)}</strong><span>${addr?escapeHtml(addr)+" · Go":"Open in Google Maps"}</span>`;
+    b.onclick=()=>navigateTo(name);
+    $("quickPlaces").appendChild(b);
+  });
+  $("placesEditor").innerHTML="";
+  PLACE_NAMES.forEach((name,i)=>{
+    const wrap=document.createElement("div");wrap.className="place-edit";
+    const label=document.createElement("label");label.htmlFor="place"+i;label.textContent=name;
+    const input=document.createElement("input");input.id="place"+i;input.placeholder="Enter Eircode or full address";
+    input.value=places[name]||"";input.autocomplete="street-address";
+    wrap.append(label,input);$("placesEditor").appendChild(wrap);
+  });
+}
+function savePlaces(){
+  PLACE_NAMES.forEach((n,i)=>{const el=$("place"+i);if(el)places[n]=el.value.trim()});
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(places));
+  $("saveStatus").textContent="Saved on this iPhone.";
+  renderPlaces();
+}
+function navigateTo(name){
+  const d=(places[name]||DEFAULT_PLACES[name]||"").trim();
+  if(!d){$("saveStatus").textContent="Add an Eircode or address for "+name+" in Manage saved destinations first.";document.querySelector("details").open=true;return}
+  const url="comgooglemaps://?daddr="+encodeURIComponent(d)+"&directionsmode=driving";
+  window.location.href=url;
+}
 function openGoogleMaps(){window.location.href="comgooglemaps://"}
 function openSpotify(){window.location.href="spotify://";setTimeout(()=>{if(!document.hidden)window.location.href="https://open.spotify.com/"},900)}
 function exportPlaces(){const blob=new Blob([JSON.stringify({places},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="parthibs-bmw-assistant-backup.json";a.click();URL.revokeObjectURL(url);$("saveStatus").textContent="Backup exported. Keep it somewhere safe."}
@@ -41,5 +107,224 @@ async function loadWeather(c){try{$("weatherStatus").textContent="Loading local 
 $("feelsLike").textContent=Math.round(cur.apparent_temperature)+"°C";$("rainChance").textContent=rain+"%";$("windSpeed").textContent=Math.round(cur.wind_speed_10m)+" km/h";let advice="Conditions look relatively settled at the moment. Check the forecast again before a longer journey.";let cls="alert";if(rain>=60){advice="Rain is likely in the next few hours. Allow extra stopping distance and watch for standing water.";cls="alert warn"}if(gust>=50){advice+=" Strong gusts are forecast; take extra care on exposed roads and bridges.";cls="alert warn"}if([45,48].includes(cur.weather_code)){advice="Fog is reported. Reduce speed, increase following distance and use appropriate lights.";cls="alert warn"}if([71,73,75,77,85,86].includes(cur.weather_code)){advice="Snow or sleet is possible. Expect slippery roads and allow extra time.";cls="alert warn"}if([95,96,99].includes(cur.weather_code)){advice="Thunderstorms are possible. Be alert for sudden heavy rain and reduced visibility.";cls="alert danger"}$("weatherAdvice").className=cls;$("weatherAdvice").textContent=advice;latestBriefing=`At your current location, it is ${Math.round(cur.temperature_2m)} degrees Celsius and ${desc.toLowerCase()}. The maximum rain probability over the next six hours is ${rain} percent. Wind speed is ${Math.round(cur.wind_speed_10m)} kilometres per hour. ${advice}`;$("weatherStatus").textContent="Updated " + new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+". Forecast by Open-Meteo.";loadWarnings();}catch(e){$("weatherStatus").textContent="Could not load weather. Check your internet connection and refresh.";$('weatherSummary').textContent="Weather unavailable";$('weatherAdvice').textContent="No live weather briefing is available. Check Met Éireann before travelling.";}}
 async function loadWarnings(){const box=$("warnings");try{let county="";try{const rev=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${currentCoords.lat}&lon=${currentCoords.lon}&zoom=10&addressdetails=1`,{headers:{"Accept":"application/json"}});if(rev.ok){const rd=await rev.json();county=(rd.address&&rd.address.county||"").replace(/^County\s+/i,"").trim();}}catch(e){}const countyCodes={carlow:"EI01",cavan:"EI02",clare:"EI03",cork:"EI04",donegal:"EI06",dublin:"EI07",galway:"EI10",kerry:"EI11",kildare:"EI12",kilkenny:"EI13",leitrim:"EI14",laois:"EI15",limerick:"EI16",longford:"EI18",louth:"EI19",mayo:"EI20",meath:"EI21",monaghan:"EI22",offaly:"EI23",roscommon:"EI24",sligo:"EI25",tipperary:"EI26",waterford:"EI27",westmeath:"EI29",wexford:"EI30",wicklow:"EI31"};currentCounty=county;let feed="warning_IRELAND.json";let scope="Ireland";if(countyCodes[county.toLowerCase()]){feed=`warning_${countyCodes[county.toLowerCase()]}.json`;scope=`County ${county}`;}const r=await fetch(`https://www.met.ie/Open_Data/json/${feed}`,{cache:"no-store"});if(!r.ok)throw 0;const data=await r.json();if(!Array.isArray(data))throw 0;const active=data.filter(w=>{const exp=w.expiry||w.expires||w.end;if(exp&&new Date(exp).getTime()<=Date.now())return false;return true});box.style.display="block";box.style.whiteSpace="pre-line";if(!active.length){box.className="alert";box.textContent=`Met Éireann currently lists no active warnings for ${scope}.`;return}const list=active.map(w=>`${String(w.level||w.severity||w.status||"Weather").toUpperCase()} · ${w.headline||w.type||w.event||"Weather warning"}${w.description?"\n"+w.description:""}${w.onset?"\nFrom: "+new Date(w.onset).toLocaleString():""}${w.expiry?"\nUntil: "+new Date(w.expiry).toLocaleString():""}`).join("\n\n");box.className="alert danger";box.textContent=`Met Éireann warnings for ${scope}:\n${list}`;latestBriefing+=` Met Éireann has ${active.length} active warning${active.length===1?"":"s"} for ${scope}. Please check the warning details.`;}catch(e){box.style.display="block";box.className="alert warn";box.textContent="Could not retrieve the live Met Éireann warning feed for your area. Check the official warnings page before travelling.";}}
 function speakBriefing(){if(!latestBriefing){$("weatherStatus").textContent="Wait for the weather briefing to load first.";return}if(!("speechSynthesis" in window)){ $("weatherStatus").textContent="Spoken briefing is not supported in this browser.";return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(latestBriefing);u.lang="en-IE";speechSynthesis.speak(u)}
+
+// --- Voice Assistant Flow ---
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+let voiceStep=0; // 0: idle, 1: weather, 2: app choice, 3: destination
+let voiceActive=false;
+let recognition=null;
+let awaitingListen=false;
+
+function updateVoiceUI(stepLabel,promptText,heardText,stateMode,stateText,showFallback){
+  $("voiceBox").style.display=voiceActive||promptText?"block":"none";
+  if(stepLabel!==null)$("voiceStep").textContent=stepLabel;
+  if(promptText!==null)$("voicePrompt").textContent=promptText;
+  if(heardText!==null)$("voiceHeard").textContent=heardText;
+  const dot=$("voiceDot");
+  dot.className="dot"+(stateMode?" "+stateMode:"");
+  if(stateText!==null)$("voiceStateText").textContent=stateText;
+  $("listenFallbackBtn").style.display=showFallback?"block":"none";
+  $("stopVoiceBtn").style.display=voiceActive?"inline-block":"none";
+  $("startVoiceBtn").textContent=voiceActive?"↻ Restart Voice Assistant":"🎙️ Start Voice Assistant";
+}
+
+function speakText(text,onDone){
+  if(!("speechSynthesis" in window)){if(onDone)onDone();return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="en-IE";
+  let finished=false;
+  const finish=()=>{if(finished)return;finished=true;if(onDone)onDone()};
+  u.onend=finish;
+  u.onerror=finish;
+  speechSynthesis.speak(u);
+  // Safety timeout in case iOS Safari misses onend
+  const maxWait=Math.max(4000,text.length*110);
+  setTimeout(finish,maxWait);
+}
+
+function stopRecognition(){
+  if(recognition){
+    try{recognition.onresult=null;recognition.onerror=null;recognition.onend=null;recognition.stop();}catch(e){}
+    recognition=null;
+  }
+}
+
+function stopVoiceAssistant(){
+  voiceActive=false;
+  voiceStep=0;
+  awaitingListen=false;
+  stopRecognition();
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  updateVoiceUI("Stopped","Voice assistant stopped.","","","",false);
+  $("voiceStatus").textContent="Tap Start Voice Assistant to begin again.";
+}
+
+function startVoiceAssistant(){
+  stopVoiceAssistant();
+  if(!SpeechRecognition){
+    updateVoiceUI("Unavailable","Voice recognition is not supported in this browser.","", "","Use manual buttons below",false);
+    $("voiceStatus").textContent="Safari or Chrome with SpeechRecognition support is required. All manual buttons remain available.";
+    return;
+  }
+  voiceActive=true;
+  askWeatherStep();
+}
+
+function askWeatherStep(){
+  if(!voiceActive)return;
+  voiceStep=1;
+  const q="Would you like me to read the weather?";
+  updateVoiceUI("Step 1 of 3 · Weather",q,"","speaking","Speaking…",false);
+  $("voiceStatus").textContent="Say \"Yes\" to hear the weather briefing, or \"No\" to continue.";
+  speakText(q,()=>{if(voiceActive)attemptListen()});
+}
+
+function askAppStep(){
+  if(!voiceActive)return;
+  voiceStep=2;
+  const q="Would you like Spotify or Google Maps?";
+  updateVoiceUI("Step 2 of 3 · App Choice",q,"","speaking","Speaking…",false);
+  $("voiceStatus").textContent="Say \"Spotify\" or \"Google Maps\".";
+  speakText(q,()=>{if(voiceActive)attemptListen()});
+}
+
+function askDestinationStep(){
+  if(!voiceActive)return;
+  voiceStep=3;
+  const q="Where would you like to go?";
+  updateVoiceUI("Step 3 of 3 · Destination",q,"","speaking","Speaking…",false);
+  $("voiceStatus").textContent="Say a saved destination such as Home, Spiced Barna, Your-stop, Your-stop 2, Ericsson Campus, or City Centre.";
+  speakText(q,()=>{if(voiceActive)attemptListen()});
+}
+
+function attemptListen(){
+  if(!voiceActive||!SpeechRecognition)return;
+  stopRecognition();
+  awaitingListen=true;
+  try{
+    recognition=new SpeechRecognition();
+    recognition.lang="en-IE";
+    recognition.interimResults=false;
+    recognition.maxAlternatives=1;
+    let gotResult=false;
+
+    recognition.onstart=()=>{
+      awaitingListen=false;
+      updateVoiceUI(null,null,"","listening","Listening…",false);
+    };
+
+    recognition.onresult=e=>{
+      gotResult=true;
+      const transcript=(e.results&&e.results[0]&&e.results[0][0]&&e.results[0][0].transcript||"").trim();
+      updateVoiceUI(null,null,`Heard: "${transcript}"`,"","Processing…",false);
+      handleVoiceTranscript(transcript);
+    };
+
+    recognition.onerror=err=>{
+      if(!voiceActive)return;
+      awaitingListen=true;
+      const msg=err&&err.error==="not-allowed"?"Microphone permission required. Tap Listen to try again.":"Tap Listen to answer.";
+      updateVoiceUI(null,null,null,"",msg,true);
+      $("voiceStatus").textContent="iOS Safari may require a tap between questions. Tap Listen to speak.";
+    };
+
+    recognition.onend=()=>{
+      if(!voiceActive||gotResult)return;
+      awaitingListen=true;
+      updateVoiceUI(null,null,null,"","Tap Listen to answer",true);
+    };
+
+    recognition.start();
+  }catch(e){
+    awaitingListen=true;
+    updateVoiceUI(null,null,null,"","Tap Listen to answer",true);
+    $("voiceStatus").textContent="Safari blocked automatic listening. Tap Listen to speak.";
+  }
+}
+
+function manualListen(){
+  if(!voiceActive)return;
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  attemptListen();
+}
+
+function matchSavedDestination(transcript){
+  const clean=t=>t.toLowerCase().replace(/[-_]/g," ").replace(/[^a-z0-9\s]/g,"").replace(/\s+/g," ").trim();
+  const norm=clean(transcript);
+  if(!norm)return null;
+
+  // Exact or substring match against saved place names
+  const sorted=[...PLACE_NAMES].sort((a,b)=>b.length-a.length);
+  for(const name of sorted){
+    const n=clean(name);
+    if(norm===n||norm.includes(n)||n.includes(norm)&&norm.length>=4)return name;
+  }
+  // Common spoken aliases
+  if(/\byour stop two\b|\byour stop 2\b|\bstop two\b|\bstop 2\b/.test(norm))return "Your-stop 2";
+  if(/\byour stop\b|\bstop one\b|\bstop 1\b/.test(norm))return "Your-stop";
+  if(/\bbarna\b|\bspiced\b/.test(norm))return "Spiced Barna";
+  if(/\bericsson\b|\bcampus\b/.test(norm))return "Ericsson Campus";
+  if(/\bcity centre\b|\bcity center\b|\beyre square\b|\bgalway city\b/.test(norm))return "City Centre";
+  if(/\bhome\b|\bhouse\b/.test(norm))return "Home";
+  return null;
+}
+
+function handleVoiceTranscript(raw){
+  if(!voiceActive)return;
+  const text=raw.toLowerCase();
+
+  if(voiceStep===1){
+    if(/\b(yes|yeah|yep|sure|please|read|go ahead|okay|ok)\b/.test(text)){
+      voiceActive=false;
+      voiceStep=0;
+      const briefing=latestBriefing||"Weather briefing is still loading. Please try Refresh weather.";
+      updateVoiceUI("Done · Weather",briefing,`Heard: "${raw}"`,"speaking","Reading weather briefing…",false);
+      $("voiceStatus").textContent="Reading the latest weather briefing, then finishing.";
+      speakText(briefing,()=>{
+        updateVoiceUI("Finished","Weather briefing complete.",`Heard: "${raw}"`,"","Done",false);
+      });
+      return;
+    }
+    if(/\b(no|nope|nah|skip|next|not now)\b/.test(text)){
+      askAppStep();
+      return;
+    }
+    updateVoiceUI("Step 1 of 3 · Weather","Please say Yes or No.",`Heard: "${raw}"`,"","Tap Listen or retry",true);
+    return;
+  }
+
+  if(voiceStep===2){
+    if(/\b(spotify|music|songs?)\b/.test(text)){
+      voiceActive=false;
+      voiceStep=0;
+      updateVoiceUI("Done · Spotify","Opening Spotify…",`Heard: "${raw}"`,"","Opening Spotify",false);
+      openSpotify();
+      return;
+    }
+    if(/\b(google maps?|maps?|navigation|navigate|directions?)\b/.test(text)){
+      askDestinationStep();
+      return;
+    }
+    updateVoiceUI("Step 2 of 3 · App Choice","Please say Spotify or Google Maps.",`Heard: "${raw}"`,"","Tap Listen or retry",true);
+    return;
+  }
+
+  if(voiceStep===3){
+    const matched=matchSavedDestination(raw);
+    voiceActive=false;
+    voiceStep=0;
+    if(matched){
+      updateVoiceUI("Done · Google Maps",`Opening Google Maps to ${matched} (${places[matched]||DEFAULT_PLACES[matched]})…`,`Heard: "${raw}"`,"","Opening Google Maps",false);
+      $("voiceStatus").textContent=`Matched saved destination: ${matched}.`;
+      navigateTo(matched);
+    }else{
+      updateVoiceUI("Done · Google Maps","No saved destination matched. Opening Google Maps…",`Heard: "${raw}"`,"","Opening Google Maps",false);
+      $("voiceStatus").textContent="No matching saved destination found. Opening Google Maps without a preset destination.";
+      openGoogleMaps();
+    }
+  }
+}
+
 loadPlaces();refreshWeather();if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script></body></html>
