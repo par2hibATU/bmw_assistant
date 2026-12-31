@@ -161,12 +161,16 @@ function navigateTo(name,provider){
   if(!destination){$("status").textContent="Please enter and save an Eircode or address for "+name+" first.";return;}
   openNavigation(destination,provider);
 }
-function openNavigation(destination,provider){
-  const q=encodeURIComponent(destination);
-  if(provider==="waze"){
-    location.href="https://waze.com/ul?q="+q+"&navigate=yes";
+function openNavigation(destination, provider) {
+  const q = encodeURIComponent(destination);
+
+  if (provider === "waze") {
+    window.location.href =
+      "waze://?q=" + q + "&navigate=yes";
   } else {
-    location.href="https://www.google.com/maps/dir/?api=1&destination="+q+"&travelmode=driving";
+    window.location.href =
+      "comgooglemaps://?daddr=" + q +
+      "&directionsmode=driving";
   }
 }
 function exportPlaces(){
