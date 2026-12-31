@@ -444,6 +444,50 @@
         </div>
       </div>
     </section>
+
+    <!-- 7) Parking Status Card -->
+    <section class="glass-card rounded-2xl p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-[15px] shrink-0">
+            🅿️
+          </span>
+          <div>
+            <div class="text-[13px] font-bold text-white leading-tight">Parking Status</div>
+            <div id="parkedBadge" class="text-[11px] font-semibold text-slate-400 mt-0.5">Not parked</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="parkedToggleText" class="text-[12px] font-bold text-slate-400">NO</span>
+          <div class="relative inline-block w-10 align-middle select-none">
+            <input type="checkbox" id="parkedToggle" class="toggle-checkbox sr-only" />
+            <label for="parkedToggle" class="toggle-label block overflow-hidden h-5 rounded-full bg-slate-700 cursor-pointer transition-colors">
+              <span class="toggle-dot block h-4 w-4 rounded-full bg-white shadow transform translate-x-0.5 translate-y-0.5 transition-transform"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved Parking Location Info -->
+      <div id="parkedInfo" class="hidden rounded-xl bg-emerald-950/45 border border-emerald-500/30 p-3 flex flex-col gap-2">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[11px] font-semibold text-emerald-300">Location saved</div>
+            <div id="parkedCoords" class="text-[12px] text-white font-mono truncate mt-0.5">Getting GPS location…</div>
+            <div id="parkedTime" class="text-[10.5px] text-slate-300 mt-0.5"></div>
+          </div>
+        </div>
+        <button
+          id="openParkedMapBtn"
+          type="button"
+          class="hidden w-full py-2 px-3 rounded-lg bg-emerald-900/60 hover:bg-emerald-800/70 border border-emerald-500/35 text-[11.5px] font-bold text-emerald-200 flex items-center justify-center gap-1.5 transition active:scale-[0.98]"
+        >
+          <span>📍</span>
+          <span>Take me to the car</span>
+        </button>
+      </div>
+    </section>
   </main>
 
   <!-- Toast Notification -->
@@ -939,6 +983,124 @@
       manageToggle.addEventListener('change', () => {
         showToast(manageToggle.checked ? 'Manage saved destinations enabled' : 'Navigation mode active');
       });
+
+      // ---------- 7) Parking Status (Persisted in localStorage) ----------
+      const PARKED_KEY = 'parthibBMWParkedStateV1';
+      const parkedToggle = document.getElementById('parkedToggle');
+      const parkedToggleText = document.getElementById('parkedToggleText');
+      const parkedBadge = document.getElementById('parkedBadge');
+      const parkedInfo = document.getElementById('parkedInfo');
+      const parkedCoords = document.getElementById('parkedCoords');
+      const parkedTime = document.getElementById('parkedTime');
+      const openParkedMapBtn = document.getElementById('openParkedMapBtn');
+
+      function loadParkedState() {
+        try {
+          const raw = localStorage.getItem(PARKED_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveParkedState(state) {
+        try {
+          if (state) {
+            localStorage.setItem(PARKED_KEY, JSON.stringify(state));
+          } else {
+            localStorage.removeItem(PARKED_KEY);
+          }
+        } catch (e) {}
+      }
+
+      function renderParkedUI(state) {
+        if (state && state.parked) {
+          parkedToggle.checked = true;
+          parkedToggleText.textContent = 'YES';
+          parkedToggleText.className = 'text-[12px] font-bold text-emerald-400';
+          parkedBadge.textContent = 'Parked · Location saved';
+          parkedBadge.className = 'text-[11px] font-semibold text-emerald-400 mt-0.5';
+          parkedInfo.classList.remove('hidden');
+
+          if (typeof state.lat === 'number' && typeof state.lon === 'number') {
+            parkedCoords.textContent = `${state.lat.toFixed(6)}, ${state.lon.toFixed(6)}`;
+            openParkedMapBtn.classList.remove('hidden');
+          } else {
+            parkedCoords.textContent = state.error || 'Getting GPS location…';
+            openParkedMapBtn.classList.add('hidden');
+          }
+
+          parkedTime.textContent = state.savedAt ? `Saved ${state.savedAt}` : '';
+        } else {
+          parkedToggle.checked = false;
+          parkedToggleText.textContent = 'NO';
+          parkedToggleText.className = 'text-[12px] font-bold text-slate-400';
+          parkedBadge.textContent = 'Not parked';
+          parkedBadge.className = 'text-[11px] font-semibold text-slate-400 mt-0.5';
+          parkedInfo.classList.add('hidden');
+          openParkedMapBtn.classList.add('hidden');
+        }
+      }
+
+      parkedToggle.addEventListener('change', () => {
+        if (parkedToggle.checked) {
+          const savedAt = new Date().toLocaleString([], {
+            weekday: 'short',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+          const initialState = { parked: true, lat: null, lon: null, savedAt, error: '' };
+          saveParkedState(initialState);
+          renderParkedUI(initialState);
+          showToast('Parking status ON • Saving location…');
+
+          if (!navigator.geolocation) {
+            initialState.error = 'GPS not supported on this device';
+            saveParkedState(initialState);
+            renderParkedUI(initialState);
+            return;
+          }
+
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              // Only update if user hasn't turned the toggle back off
+              const current = loadParkedState();
+              if (!current || !current.parked) return;
+              current.lat = pos.coords.latitude;
+              current.lon = pos.coords.longitude;
+              current.error = '';
+              saveParkedState(current);
+              renderParkedUI(current);
+              showToast('Parking location saved!');
+            },
+            () => {
+              const current = loadParkedState();
+              if (!current || !current.parked) return;
+              current.error = 'Location unavailable (allow GPS permission)';
+              saveParkedState(current);
+              renderParkedUI(current);
+              showToast('Parked ON (could not get GPS coordinates)');
+            },
+            { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
+          );
+        } else {
+          saveParkedState(null);
+          renderParkedUI(null);
+          showToast('Parking status OFF • Location cleared');
+        }
+      });
+
+      openParkedMapBtn.addEventListener('click', () => {
+        const state = loadParkedState();
+        if (!state || typeof state.lat !== 'number' || typeof state.lon !== 'number') return;
+        const coords = `${state.lat},${state.lon}`;
+        showToast('Taking you to your parked car...');
+        window.location.href = 'comgooglemaps://?daddr=' + encodeURIComponent(coords) + '&directionsmode=walking';
+      });
+
+      // Restore persisted parking state on page load
+      renderParkedUI(loadParkedState());
     })();
   </script>
 </body>
