@@ -324,6 +324,216 @@
     </section>
 
     <!-- 5) Galway Weather Card -->
+    <section class="glass-card rounded-2xl p-4 flex flex-col gap-3">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-300/20 flex items-center justify-center text-2xl shrink-0">
+            ⛅
+          </div>
+          <div>
+            <div class="flex items-baseline gap-2">
+              <span class="text-[28px] font-extrabold leading-none text-white">11°C</span>
+              <span class="text-[13px] font-semibold text-slate-200">Mainly clear · Galway</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1">Feels like 10° · Rain 15% · Wind 18 km/h</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-amber-500/10 border border-amber-400/25 px-3 py-2 flex items-center gap-2 text-[11px] text-amber-200">
+        <span>⚠️</span>
+        <span>No active warnings for County Galway · Settled conditions</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button
+          id="refreshWeatherBtn"
+          type="button"
+          class="py-2.5 px-3 rounded-xl bg-white/8 hover:bg-white/12 border border-white/10 text-[12px] font-semibold text-white flex items-center justify-center gap-1.5 transition active:scale-[0.98]"
+        >
+          <svg id="refreshIcon" class="w-3.5 h-3.5 text-sky-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <span>Refresh</span>
+        </button>
+        <button
+          id="speakBriefingBtn"
+          type="button"
+          class="py-2.5 px-3 rounded-xl bg-white/8 hover:bg-white/12 border border-white/10 text-[12px] font-semibold text-white flex items-center justify-center gap-1.5 transition active:scale-[0.98]"
+        >
+          <span>🔊</span>
+          <span>Speak briefing</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 6) Saved Destinations & Quick Access Card -->
+    <section class="glass-card rounded-2xl p-4 flex flex-col gap-3">
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" data-dest="Home" data-code="H91-T8W3" class="dest-btn rounded-xl bg-white/6 hover:bg-white/12 border border-white/10 p-3 text-left flex items-center gap-2.5 transition active:scale-[0.98]">
+          <span class="text-lg shrink-0">🏠</span>
+          <div class="min-w-0">
+            <div class="text-[12.5px] font-bold text-white truncate">Home</div>
+            <div class="text-[10.5px] text-slate-400 truncate">H91-T8W3</div>
+          </div>
+        </button>
+        <button type="button" data-dest="Barna Restaurant" data-code="H91-Y326" class="dest-btn rounded-xl bg-white/6 hover:bg-white/12 border border-white/10 p-3 text-left flex items-center gap-2.5 transition active:scale-[0.98]">
+          <span class="text-lg shrink-0">🍽️</span>
+          <div class="min-w-0">
+            <div class="text-[12.5px] font-bold text-white truncate">Barna Restaurant</div>
+            <div class="text-[10.5px] text-slate-400 truncate">H91-Y326</div>
+          </div>
+        </button>
+        <button type="button" data-dest="Old shop" data-code="H91-A588" class="dest-btn rounded-xl bg-white/6 hover:bg-white/12 border border-white/10 p-3 text-left flex items-center gap-2.5 transition active:scale-[0.98]">
+          <span class="text-lg shrink-0">🏪</span>
+          <div class="min-w-0">
+            <div class="text-[12.5px] font-bold text-white truncate">Old shop</div>
+            <div class="text-[10.5px] text-slate-400 truncate">H91-A588</div>
+          </div>
+        </button>
+        <button type="button" data-dest="New shop" data-code="H91-YHH0" class="dest-btn rounded-xl bg-white/6 hover:bg-white/12 border border-white/10 p-3 text-left flex items-center gap-2.5 transition active:scale-[0.98]">
+          <span class="text-lg shrink-0">🛒</span>
+          <div class="min-w-0">
+            <div class="text-[12.5px] font-bold text-white truncate">New shop</div>
+            <div class="text-[10.5px] text-slate-400 truncate">H91-YHH0</div>
+          </div>
+        </button>
+        <button type="button" data-dest="Ericsson Campus" data-code="N37-PV44" class="dest-btn rounded-xl bg-white/6 hover:bg-white/12 border border-white/10 p-3 text-left flex items-center gap-2.5 transition active:scale-[0.98]">
+          <span class="text-lg shrink-0">🏢</span>
+          <div class="min-w-0">
+            <div class="text-[12.5px] font-bold text-white truncate">Ericsson Campus</div>
+            <div class="text-[10.5px] text-slate-400 truncate">N37-PV44</div>
+          </div>
+        </button>
+        <button type="button" data-dest="City Centre" data-code="Eyre Square, Galway" class="dest-btn rounded-xl bg-white/6 hover:bg-white/12 border border-white/10 p-3 text-left flex items-center gap-2.5 transition active:scale-[0.98]">
+          <span class="text-lg shrink-0">🌆</span>
+          <div class="min-w-0">
+            <div class="text-[12.5px] font-bold text-white truncate">City Centre</div>
+            <div class="text-[10.5px] text-slate-400 truncate">Eyre Square</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-0.5">
+        <button
+          id="openSpotifyBtn"
+          type="button"
+          class="py-2.5 px-3 rounded-xl bg-emerald-900/60 hover:bg-emerald-800/70 border border-emerald-500/35 text-[12px] font-bold text-emerald-200 flex items-center justify-center gap-1.5 transition active:scale-[0.98]"
+        >
+          <span>♫</span>
+          <span>Open Spotify</span>
+        </button>
+        <button
+          id="openMapsBtn"
+          type="button"
+          class="py-2.5 px-3 rounded-xl bg-white/8 hover:bg-white/12 border border-white/12 text-[12px] font-bold text-white flex items-center justify-center gap-1.5 transition active:scale-[0.98]"
+        >
+          <span>📍</span>
+          <span>Open Google Maps</span>
+        </button>
+      </div>
+
+      <!-- Manage Saved Destinations Toggle -->
+      <div class="flex items-center justify-between pt-1.5 border-t border-white/8">
+        <span class="text-[12px] text-slate-300 font-medium">Manage saved destinations</span>
+        <div class="relative inline-block w-10 align-middle select-none">
+          <input type="checkbox" id="manageToggle" class="toggle-checkbox sr-only" />
+          <label for="manageToggle" class="toggle-label block overflow-hidden h-5 rounded-full bg-slate-700 cursor-pointer transition-colors">
+            <span class="toggle-dot block h-4 w-4 rounded-full bg-white shadow transform translate-x-0.5 translate-y-0.5 transition-transform"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="toast-exit fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[390px] px-4 py-3 rounded-2xl bg-slate-900/95 border border-white/15 text-white text-[12.5px] font-medium shadow-2xl backdrop-blur-md text-center transition-all duration-300"
+  ></div>
+
+  <script>
+    (function () {
+      // ---------- Toast helper ----------
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('toast-exit');
+        toastEl.classList.add('toast-enter');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('toast-enter');
+          toastEl.classList.add('toast-exit');
+        }, 2400);
+      }
+
+      // ---------- 1) Background Slideshow (2.8s) ----------
+      const bgSlides = [
+        document.getElementById('bgSlide0'),
+        document.getElementById('bgSlide1'),
+        document.getElementById('bgSlide2'),
+        document.getElementById('bgSlide3'),
+        document.getElementById('bgSlide4')
+      ].filter(Boolean);
+      let bgIdx = 0;
+      if (bgSlides.length > 1) {
+        setInterval(() => {
+          bgSlides[bgIdx].classList.remove('active');
+          bgIdx = (bgIdx + 1) % bgSlides.length;
+          bgSlides[bgIdx].classList.add('active');
+        }, 2800);
+      }
+
+      // ---------- 2) Car Photo Carousel ----------
+      const CAR_IMAGES = [
+        { src: 'Image (6).jpg', badge: 'Galway Coast · 15:41' },
+        { src: 'Image (8).jpg', badge: 'BMW 182-G-3382 · Front' },
+        { src: 'Image (11).jpg', badge: 'Connemara Mist · Galway' },
+        { src: 'image (12).jpg', badge: 'Melbourne Red · Dusk' },
+        { src: 'Image (13).jpg', badge: 'BMW 1 Series · Ready' }
+      ];
+      let slideIdx = 0;
+      const activeCarouselImg = document.getElementById('activeCarouselImg');
+      const peekLeftImg = document.getElementById('peekLeftImg');
+      const peekRightImg = document.getElementById('peekRightImg');
+      const carouselBadge = document.getElementById('carouselBadge');
+      const dots = Array.from(document.querySelectorAll('.carousel-dot'));
+
+      function updateCarousel(index) {
+        slideIdx = (index + CAR_IMAGES.length) % CAR_IMAGES.length;
+        const leftIdx = (slideIdx - 1 + CAR_IMAGES.length) % CAR_IMAGES.length;
+        const rightIdx = (slideIdx + 1) % CAR_IMAGES.length;
+        activeCarouselImg.src = CAR_IMAGES[slideIdx].src;
+        peekLeftImg.src = CAR_IMAGES[leftIdx].src;
+        peekRightImg.src = CAR_IMAGES[rightIdx].src;
+        carouselBadge.textContent = CAR_IMAGES[slideIdx].badge;
+        dots.forEach((d, i) => {
+          d.classList.toggle('w-5', i === slideIdx);
+          d.classList.toggle('bg-white', i === slideIdx);
+          d.classList.toggle('w-1.5', i !== slideIdx);
+          d.classList.toggle('bg-white/40', i !== slideIdx);
+        });
+      }
+
+      document.getElementById('prevSlideBtn').addEventListener('click', () => updateCarousel(slideIdx - 1));
+      document.getElementById('nextSlideBtn').addEventListener('click', () => updateCarousel(slideIdx + 1));
+      dots.forEach((d) => d.addEventListener('click', () => updateCarousel(Number(d.dataset.dot))));
+      setInterval(() => updateCarousel(slideIdx + 1), 2800);
+
+      // ---------- 3) Waveform Bars ----------
+      const waveformContainer = document.getElementById('waveformContainer');
+      const barHeights = [6, 10, 14, 9, 18, 22, 13, 24, 17, 11, 20, 26, 16, 10, 19, 14, 8, 15, 22, 12, 9, 16, 11, 7];
+      barHeights.forEach((h, i) => {
+        const bar = document.createElement('span');
+        bar.className = 'wave-bar';
+        bar.style.height = h + 'px';
+        bar.style.animationDelay = (i * 0.05) + 's';
+        waveformContainer.appendChild(bar);
+      });
+
       // ---------- 4) Interactive Voice Assistant Sequence (Exact Flow from index (2)_2.html) ----------
       const PLACE_NAMES = ['Home', 'Barna Restaurant', 'Old shop', 'New shop', 'Ericsson Campus', 'City Centre'];
       const DEFAULT_PLACES = {
