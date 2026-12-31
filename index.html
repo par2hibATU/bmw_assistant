@@ -1,98 +1,223 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101318">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="BMW Assistant">
-  <link rel="manifest" href="manifest.json">
-  <title>Parthib's BMW Assistant</title>
-  <style>
-    :root{color-scheme:dark;--bg:#101318;--panel:#1b2028;--muted:#aab3c0;--accent:#d92735;--line:#303744}
-    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 50% -20%,#303b4b 0,#101318 48%);color:#f5f7fa;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-    main{max-width:540px;margin:auto;padding:28px 18px calc(36px + env(safe-area-inset-bottom))}
-    header{text-align:center;padding:18px 0 24px} .mark{width:64px;height:64px;border:1px solid #596272;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;font-size:30px}
-    h1{font-size:23px;letter-spacing:1.8px;margin:0} .sub{color:var(--muted);font-size:13px;margin-top:8px}
-    .welcome{background:linear-gradient(145deg,#252c37,#191e26);border:1px solid var(--line);border-radius:22px;padding:22px;text-align:center;margin:8px 0 18px}
-    .welcome small{color:var(--muted);letter-spacing:1px;text-transform:uppercase}.welcome h2{font-size:27px;margin:10px 0 6px}.welcome p{color:var(--muted);margin:0;font-size:14px}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px 14px;color:#fff;text-decoration:none;min-height:116px;display:flex;flex-direction:column;gap:9px;cursor:pointer}
-    .tile .ico{font-size:25px}.tile strong{font-size:15px}.tile span:last-child{font-size:12px;color:var(--muted)}
-    .section{margin-top:22px}.section h3{font-size:14px;color:#dce2eb;letter-spacing:.8px;text-transform:uppercase}
-    .voice{width:100%;border:0;border-radius:16px;background:var(--accent);color:white;padding:16px;font-weight:700;font-size:16px;margin-top:8px}
-    .status{color:var(--muted);font-size:13px;min-height:22px;margin-top:10px;text-align:center}
-    .note{font-size:12px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:16px}
-    input{width:100%;background:#11161d;color:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;font-size:15px;margin:6px 0 10px}
-    .secondary{background:#29313d;border:1px solid #414b5b;border-radius:12px;color:#fff;padding:12px;width:100%;font-weight:600}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101318">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BMW Assistant">
+<link rel="manifest" href="manifest.json">
+<title>Parthib's BMW Assistant</title>
+<style>
+:root{color-scheme:dark;--bg:#101318;--panel:#1b2028;--muted:#aab3c0;--accent:#d92735;--line:#303744}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -20%,#303b4b 0,#101318 48%);color:#f5f7fa;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:580px;margin:auto;padding:24px 17px calc(38px + env(safe-area-inset-bottom))}
+header{text-align:center;padding:15px 0 20px}
+.mark{width:62px;height:62px;border:1px solid #596272;border-radius:50%;display:grid;place-items:center;margin:0 auto 13px;font-size:29px}
+h1{font-size:21px;letter-spacing:1.5px;margin:0}
+.sub{color:var(--muted);font-size:13px;margin-top:8px}
+.welcome{background:linear-gradient(145deg,#252c37,#191e26);border:1px solid var(--line);border-radius:22px;padding:22px;text-align:center;margin:8px 0 18px}
+.welcome small{color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.welcome h2{font-size:27px;margin:10px 0 6px}
+.welcome p{color:var(--muted);margin:0;font-size:14px}
+.section{margin-top:22px}
+.section h3{font-size:14px;color:#dce2eb;letter-spacing:.8px;text-transform:uppercase;margin-bottom:11px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 13px;color:#fff;text-decoration:none;min-height:92px;display:flex;flex-direction:column;gap:7px;cursor:pointer;text-align:left}
+.tile .ico{font-size:23px}
+.tile strong{font-size:14px}
+.tile span:last-child{font-size:12px;color:var(--muted)}
+button{font:inherit}
+.primary,.secondary,.voice{border:0;border-radius:13px;color:white;padding:13px;width:100%;font-weight:700;cursor:pointer}
+.primary,.voice{background:var(--accent)}
+.secondary{background:#29313d;border:1px solid #414b5b}
+input,select{width:100%;background:#11161d;color:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;font-size:15px;margin:5px 0 9px}
+label{font-size:13px;color:#dce2eb}
+.place{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:11px;margin:9px 0}
+.place .fields{min-width:0}
+.place button{background:#303a48;border:1px solid #485467;color:#fff;border-radius:10px;padding:10px 12px}
+.row{display:flex;gap:9px;align-items:center}
+.row>*{flex:1}
+.status{color:var(--muted);font-size:13px;min-height:22px;margin-top:10px;text-align:center;line-height:1.4}
+.note{font-size:12px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:16px}
+.smallnote{font-size:12px;color:var(--muted);line-height:1.45}
+.pill{display:inline-block;background:#29313d;border:1px solid #414b5b;border-radius:999px;padding:5px 9px;font-size:11px;color:#dce2eb}
+</style>
 </head>
 <body>
 <main>
-  <header>
-    <div class="mark">✦</div>
-    <h1>PARTHIB'S BMW ASSISTANT</h1>
-    <div class="sub">Your personal driving companion · Version 0.1</div>
-  </header>
+<header>
+ <div class="mark">✦</div>
+ <h1>PARTHIB'S BMW ASSISTANT</h1>
+ <div class="sub">Your personal driving companion · Version 0.2</div>
+</header>
 
-  <section class="welcome">
-    <small>BMW CONNECTION COMPANION</small>
-    <h2>Welcome, Parthib!</h2>
-    <p>Your journey starts here. Drive safely.</p>
-  </section>
+<section class="welcome">
+ <small>BMW CONNECTION COMPANION</small>
+ <h2>Welcome, Parthib!</h2>
+ <p>Your journey starts here. Drive safely.</p>
+ <div style="margin-top:12px"><span class="pill">BMW 18244 · Bluetooth greeting configured separately</span></div>
+</section>
 
-  <section class="grid">
-    <button class="tile" onclick="goHome()"><span class="ico">⌂</span><strong>Navigate Home</strong><span>Open Apple Maps</span></button>
-    <button class="tile" onclick="goWork()"><span class="ico">▣</span><strong>Navigate to Work</strong><span>Set your work address</span></button>
-    <button class="tile" onclick="nearbyFuel()"><span class="ico">⛽</span><strong>Find Fuel</strong><span>Nearby petrol stations</span></button>
-    <button class="tile" onclick="nearbyFood()"><span class="ico">☕</span><strong>Find Coffee</strong><span>Nearby cafés</span></button>
-  </section>
+<section class="section">
+ <h3>Quick destinations</h3>
+ <div id="quickPlaces" class="grid"></div>
+</section>
 
-  <section class="section">
-    <h3>Voice assistant</h3>
-    <button class="voice" onclick="listen()">🎙 Talk to your assistant</button>
-    <div id="status" class="status">Tap the microphone and try “navigate home” or “find petrol”.</div>
-  </section>
+<section class="section">
+ <h3>Navigation provider</h3>
+ <label for="provider">Default navigation app</label>
+ <select id="provider" onchange="saveProvider()">
+  <option value="google">Google Maps (default)</option>
+  <option value="waze">Waze</option>
+ </select>
+ <div class="smallnote">You can choose Waze for an individual trip by saying or selecting “Use Waze”.</div>
+</section>
 
-  <section class="section">
-    <h3>Personalise destinations</h3>
-    <label for="home">Home destination</label>
-    <input id="home" placeholder="Enter your home address">
-    <label for="work">Work destination</label>
-    <input id="work" placeholder="Enter your work address">
-    <button class="secondary" onclick="savePlaces()">Save destinations on this iPhone</button>
-  </section>
+<section class="section">
+ <h3>Saved places</h3>
+ <div class="smallnote">Add an Eircode or full address for each place. Saved in this browser on this iPhone.</div>
+ <div id="placesEditor"></div>
+ <button class="secondary" onclick="savePlaces()">Save all destinations</button>
+ <div class="row" style="margin-top:9px">
+  <button class="secondary" onclick="exportPlaces()">Export backup</button>
+  <button class="secondary" onclick="$('importFile').click()">Import backup</button>
+  <input id="importFile" type="file" accept="application/json" style="display:none" onchange="importPlaces(event)">
+ </div>
+</section>
 
-  <div class="note">
-    This first version opens Apple Maps and uses browser speech recognition where supported. It does not read vehicle data or control BMW climate, locks or iDrive. Use it only while parked or through safe voice interaction.
-  </div>
+<section class="section">
+ <h3>Voice assistant</h3>
+ <button class="voice" onclick="listen()">🎙 Talk to your assistant</button>
+ <div id="status" class="status">Try “navigate home”, “take me to Ericsson Campus”, or “use Waze to City Centre”.</div>
+</section>
+
+<section class="section">
+ <h3>Spotify</h3>
+ <div class="tile" style="min-height:auto;margin-bottom:9px" onclick="openSpotify()">
+  <span class="ico">♫</span><strong>Open Spotify</strong><span>Music stays on your request — no automatic playback after the welcome greeting.</span>
+ </div>
+ <label for="spotifyLink">Optional playlist, album or track link</label>
+ <input id="spotifyLink" placeholder="Paste a Spotify link (optional)">
+ <button class="secondary" onclick="openSpotifyLink()">Open saved Spotify link</button>
+ <div class="smallnote" style="margin-top:7px">This opens Spotify; playback and account permissions are handled by Spotify. The Bluetooth welcome automation will not start music.</div>
+</section>
+
+<div class="note">
+This version opens Google Maps by default and supports Waze as an alternative. Saved places are stored locally in this browser; export a backup before clearing website data or changing phones. Cloud synchronisation is a later upgrade. Voice recognition depends on iOS/browser support. Bluetooth-triggered greeting is configured separately in iPhone Shortcuts. This app does not read vehicle data or control BMW climate, locks or iDrive. Set destinations and music while parked.
+</div>
 </main>
+
 <script>
-  const $ = id => document.getElementById(id);
-  function loadPlaces(){ $('home').value=localStorage.getItem('bmwHome')||''; $('work').value=localStorage.getItem('bmwWork')||''; }
-  function savePlaces(){ localStorage.setItem('bmwHome',$('home').value.trim()); localStorage.setItem('bmwWork',$('work').value.trim()); $('status').textContent='Destinations saved on this iPhone.'; }
-  function maps(q){ if(!q){$('status').textContent='Please save that destination first.';return;} location.href='https://maps.apple.com/?daddr='+encodeURIComponent(q)+'&dirflg=d'; }
-  function goHome(){maps($('home').value.trim()||localStorage.getItem('bmwHome'));}
-  function goWork(){maps($('work').value.trim()||localStorage.getItem('bmwWork'));}
-  function nearbyFuel(){location.href='https://maps.apple.com/?q='+encodeURIComponent('petrol station near me');}
-  function nearbyFood(){location.href='https://maps.apple.com/?q='+encodeURIComponent('coffee near me');}
-  function listen(){
-    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-    if(!SR){$('status').textContent='Voice recognition is not available in this browser. Use Siri or the navigation buttons.';return;}
-    const r=new SR(); r.lang='en-IE'; r.interimResults=false; r.maxAlternatives=1;
-    $('status').textContent='Listening…';
-    r.onresult=e=>{const t=e.results[0][0].transcript.toLowerCase();$('status').textContent='Heard: '+t;
-      if(t.includes('home'))goHome();
-      else if(t.includes('work')||t.includes('office'))goWork();
-      else if(t.includes('petrol')||t.includes('fuel')||t.includes('gas'))nearbyFuel();
-      else if(t.includes('coffee')||t.includes('cafe'))nearbyFood();
-      else $('status').textContent='Try: navigate home, navigate to work, find petrol, or find coffee.';
-    };
-    r.onerror=()=>{$('status').textContent='Could not recognise that. Please try again or use Siri.';};
-    r.start();
+const $ = id => document.getElementById(id);
+const PLACE_NAMES = ["Home","Spiced Barna","Your-stop","Your-stop 2","Ericsson Campus","City Centre"];
+const STORAGE_KEY = "parthibBMWPlacesV2";
+let places = {};
+
+function loadPlaces(){
+  try { places = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch(e) { places = {}; }
+  PLACE_NAMES.forEach(n => { if(typeof places[n] !== "string") places[n] = ""; });
+  $("provider").value = localStorage.getItem("parthibBMWProvider") || "google";
+  $("spotifyLink").value = localStorage.getItem("parthibSpotifyLink") || "";
+  renderPlaces();
+}
+function renderPlaces(){
+  $("quickPlaces").innerHTML = "";
+  PLACE_NAMES.forEach(name => {
+    const b = document.createElement("button");
+    b.className = "tile";
+    b.innerHTML = `<span class="ico">📍</span><strong>${escapeHtml(name)}</strong><span>Navigate using ${$("provider").value === "waze" ? "Waze" : "Google Maps"}</span>`;
+    b.onclick = () => navigateTo(name, $("provider").value);
+    $("quickPlaces").appendChild(b);
+  });
+  $("placesEditor").innerHTML = "";
+  PLACE_NAMES.forEach((name,i) => {
+    const wrap = document.createElement("div"); wrap.className = "place";
+    const fields = document.createElement("div"); fields.className = "fields";
+    const label = document.createElement("label"); label.textContent = name; label.htmlFor = "place"+i;
+    const input = document.createElement("input"); input.id = "place"+i; input.placeholder = "Enter Eircode or address"; input.value = places[name] || "";
+    input.autocomplete = "street-address";
+    fields.append(label,input);
+    const test = document.createElement("button"); test.textContent = "Go"; test.type = "button"; test.onclick = () => { places[name] = input.value.trim(); savePlaces(false); navigateTo(name,$("provider").value); };
+    wrap.append(fields,test); $("placesEditor").appendChild(wrap);
+  });
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function savePlaces(show=true){
+  PLACE_NAMES.forEach((name,i)=>{const el=$("place"+i); if(el) places[name]=el.value.trim();});
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(places));
+  if(show) $("status").textContent="Your saved places have been saved on this iPhone.";
+  renderPlaces();
+}
+function saveProvider(){
+  localStorage.setItem("parthibBMWProvider",$("provider").value);
+  renderPlaces();
+  $("status").textContent="Default navigation app saved.";
+}
+function navigateTo(name,provider){
+  const destination=(places[name]||"").trim();
+  if(!destination){$("status").textContent="Please enter and save an Eircode or address for "+name+" first.";return;}
+  openNavigation(destination,provider);
+}
+function openNavigation(destination,provider){
+  const q=encodeURIComponent(destination);
+  if(provider==="waze"){
+    location.href="https://waze.com/ul?q="+q+"&navigate=yes";
+  } else {
+    location.href="https://www.google.com/maps/dir/?api=1&destination="+q+"&travelmode=driving";
   }
-  loadPlaces();
-  if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+function exportPlaces(){
+  savePlaces(false);
+  const blob=new Blob([JSON.stringify({places,provider:$("provider").value,spotifyLink:$("spotifyLink").value},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="parthibs-bmw-assistant-backup.json"; a.click(); URL.revokeObjectURL(url);
+  $("status").textContent="Backup exported. Keep that file somewhere safe.";
+}
+function importPlaces(event){
+  const file=event.target.files && event.target.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{try{const data=JSON.parse(reader.result); if(!data.places)throw new Error(); places={...places,...data.places}; if(data.provider)$("provider").value=data.provider; if(data.spotifyLink)$("spotifyLink").value=data.spotifyLink; localStorage.setItem(STORAGE_KEY,JSON.stringify(places)); localStorage.setItem("parthibBMWProvider",$("provider").value); localStorage.setItem("parthibSpotifyLink",$("spotifyLink").value); renderPlaces(); $("status").textContent="Backup imported successfully.";}catch(e){$("status").textContent="That backup file could not be read.";}};
+  reader.readAsText(file); event.target.value="";
+}
+function openSpotify(){
+  window.location.href="https://open.spotify.com/";
+}
+function openSpotifyLink(){
+  const link=$("spotifyLink").value.trim();
+  if(!link){$("status").textContent="Paste a Spotify playlist, album or track link first.";return;}
+  if(!/^https:\/\/(open\.)?spotify\.com\//i.test(link) && !/^spotify:/i.test(link)){
+    $("status").textContent="Please enter a valid Spotify link.";return;
+  }
+  localStorage.setItem("parthibSpotifyLink",link);
+  window.location.href=link;
+}
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){$("status").textContent="Voice recognition is not available here. Use Siri or the destination buttons.";return;}
+  const r=new SR(); r.lang="en-IE"; r.interimResults=false; r.maxAlternatives=1;
+  $("status").textContent="Listening…";
+  r.onresult=e=>{
+    const t=e.results[0][0].transcript.toLowerCase();
+    $("status").textContent="Heard: "+t;
+    let provider=t.includes("waze")?"waze":"google";
+    if(t.includes("home")) navigateTo("Home",provider);
+    else if(t.includes("spiced")) navigateTo("Spiced Barna",provider);
+    else if(t.includes("your-stop 2")||t.includes("your stop two")||t.includes("your stop too")) navigateTo("Your-stop 2",provider);
+    else if(t.includes("your-stop")||t.includes("your stop")) navigateTo("Your-stop",provider);
+    else if(t.includes("ericsson")||t.includes("campus")||t.includes("work")) navigateTo("Ericsson Campus",provider);
+    else if(t.includes("city centre")||t.includes("city center")) navigateTo("City Centre",provider);
+    else if(t.includes("spotify")||t.includes("music")) { $("status").textContent="Opening Spotify. Music will only play when you choose it in Spotify."; openSpotify(); }
+    else if(t.includes("petrol")||t.includes("fuel")) openNavigation("petrol stations near me",provider);
+    else if(t.includes("coffee")||t.includes("cafe")||t.includes("café")) openNavigation("coffee near me",provider);
+    else $("status").textContent="Try a saved place name, “use Waze to Home”, “find petrol”, or “open Spotify”.";
+  };
+  r.onerror=()=>{$("status").textContent="Could not recognise that. Please try again or use the buttons."};
+  r.start();
+}
+loadPlaces();
+if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
 </body>
 </html>
