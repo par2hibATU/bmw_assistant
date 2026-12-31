@@ -108,7 +108,7 @@ async function refreshWeather(){if(!navigator.geolocation){$("weatherStatus").te
 async function loadWeather(c){try{$("weatherStatus").textContent="Loading local forecast…";const url=`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m,wind_gusts_10m&hourly=precipitation_probability,precipitation,weather_code&forecast_days=1&timezone=auto`;const res=await fetch(url);if(!res.ok)throw Error("weather request failed");const d=await res.json();const cur=d.current;const [ico,desc]=weatherInfo(cur.weather_code);const times=d.hourly.time;const now=new Date(cur.time).getTime();let start=times.findIndex(t=>new Date(t).getTime()>=now);if(start<0)start=0;const chances=d.hourly.precipitation_probability.slice(start,start+6).filter(x=>x!=null);const rain=chances.length?Math.max(...chances):0;const gust=cur.wind_gusts_10m;$("weatherIcon").textContent=ico;$("temperature").textContent=Math.round(cur.temperature_2m)+"°C";$("weatherSummary").textContent=desc;$("weatherPlace").textContent=`Your current location · ${cur.relative_humidity_2m}% humidity`;
 $("feelsLike").textContent=Math.round(cur.apparent_temperature)+"°C";$("rainChance").textContent=rain+"%";$("windSpeed").textContent=Math.round(cur.wind_speed_10m)+" km/h";let advice="Conditions look relatively settled at the moment. Check the forecast again before a longer journey.";let cls="alert";if(rain>=60){advice="Rain is likely in the next few hours. Allow extra stopping distance and watch for standing water.";cls="alert warn"}if(gust>=50){advice+=" Strong gusts are forecast; take extra care on exposed roads and bridges.";cls="alert warn"}if([45,48].includes(cur.weather_code)){advice="Fog is reported. Reduce speed, increase following distance and use appropriate lights.";cls="alert warn"}if([71,73,75,77,85,86].includes(cur.weather_code)){advice="Snow or sleet is possible. Expect slippery roads and allow extra time.";cls="alert warn"}if([95,96,99].includes(cur.weather_code)){advice="Thunderstorms are possible. Be alert for sudden heavy rain and reduced visibility.";cls="alert danger"}$("weatherAdvice").className=cls;$("weatherAdvice").textContent=advice;latestBriefing=`At your current location, it is ${Math.round(cur.temperature_2m)} degrees Celsius and ${desc.toLowerCase()}. The maximum rain probability over the next six hours is ${rain} percent. Wind speed is ${Math.round(cur.wind_speed_10m)} kilometres per hour. ${advice}`;$("weatherStatus").textContent="Updated " + new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+". Forecast by Open-Meteo.";loadWarnings();}catch(e){$("weatherStatus").textContent="Could not load weather. Check your internet connection and refresh.";$('weatherSummary').textContent="Weather unavailable";$('weatherAdvice').textContent="No live weather briefing is available. Check Met Éireann before travelling.";}}
 async function loadWarnings(){const box=$("warnings");try{let county="";try{const rev=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${currentCoords.lat}&lon=${currentCoords.lon}&zoom=10&addressdetails=1`,{headers:{"Accept":"application/json"}});if(rev.ok){const rd=await rev.json();county=(rd.address&&rd.address.county||"").replace(/^County\s+/i,"").trim();}}catch(e){}const countyCodes={carlow:"EI01",cavan:"EI02",clare:"EI03",cork:"EI04",donegal:"EI06",dublin:"EI07",galway:"EI10",kerry:"EI11",kildare:"EI12",kilkenny:"EI13",leitrim:"EI14",laois:"EI15",limerick:"EI16",longford:"EI18",louth:"EI19",mayo:"EI20",meath:"EI21",monaghan:"EI22",offaly:"EI23",roscommon:"EI24",sligo:"EI25",tipperary:"EI26",waterford:"EI27",westmeath:"EI29",wexford:"EI30",wicklow:"EI31"};currentCounty=county;let feed="warning_IRELAND.json";let scope="Ireland";if(countyCodes[county.toLowerCase()]){feed=`warning_${countyCodes[county.toLowerCase()]}.json`;scope=`County ${county}`;}const r=await fetch(`https://www.met.ie/Open_Data/json/${feed}`,{cache:"no-store"});if(!r.ok)throw 0;const data=await r.json();if(!Array.isArray(data))throw 0;const active=data.filter(w=>{const exp=w.expiry||w.expires||w.end;if(exp&&new Date(exp).getTime()<=Date.now())return false;return true});box.style.display="block";box.style.whiteSpace="pre-line";if(!active.length){box.className="alert";box.textContent=`Met Éireann currently lists no active warnings for ${scope}.`;return}const list=active.map(w=>`${String(w.level||w.severity||w.status||"Weather").toUpperCase()} · ${w.headline||w.type||w.event||"Weather warning"}${w.description?"\n"+w.description:""}${w.onset?"\nFrom: "+new Date(w.onset).toLocaleString():""}${w.expiry?"\nUntil: "+new Date(w.expiry).toLocaleString():""}`).join("\n\n");box.className="alert danger";box.textContent=`Met Éireann warnings for ${scope}:\n${list}`;latestBriefing+=` Met Éireann has ${active.length} active warning${active.length===1?"":"s"} for ${scope}. Please check the warning details.`;}catch(e){box.style.display="block";box.className="alert warn";box.textContent="Could not retrieve the live Met Éireann warning feed for your area. Check the official warnings page before travelling.";}}
-function speakBriefing(){if(!latestBriefing){$("weatherStatus").textContent="Wait for the weather briefing to load first.";return}if(!("speechSynthesis" in window)){ $("weatherStatus").textContent="Spoken briefing is not supported in this browser.";return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(latestBriefing);u.lang="en-IE";speechSynthesis.speak(u)}
+function speakBriefing(){if(!latestBriefing){$("weatherStatus").textContent="Wait for the weather briefing to load first.";return}speakText(latestBriefing)}
 
 // --- Voice Assistant Flow ---
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -116,6 +116,9 @@ let voiceStep=0; // 0: idle, 1: weather, 2: app choice, 3: destination
 let voiceActive=false;
 let recognition=null;
 let awaitingListen=false;
+let speechTimer=null;
+let listenRetryCount=0;
+const activeUtterances=[];
 
 function updateVoiceUI(stepLabel,promptText,heardText,stateMode,stateText,showFallback){
   $("voiceBox").style.display=voiceActive||promptText?"block":"none";
@@ -130,24 +133,48 @@ function updateVoiceUI(stepLabel,promptText,heardText,stateMode,stateText,showFa
   $("startVoiceBtn").textContent=voiceActive?"↻ Restart Voice Assistant":"🎙️ Start Voice Assistant";
 }
 
+function clearSpeechTimer(){
+  if(speechTimer){clearTimeout(speechTimer);speechTimer=null;}
+}
+
 function speakText(text,onDone){
-  if(!("speechSynthesis" in window)){if(onDone)onDone();return}
-  speechSynthesis.cancel();
+  clearSpeechTimer();
+  if(!("speechSynthesis" in window)){if(onDone)setTimeout(onDone,250);return}
+  try{speechSynthesis.cancel();}catch(e){}
   const u=new SpeechSynthesisUtterance(text);
   u.lang="en-IE";
+  u.rate=1.0;
+  activeUtterances.push(u);
   let finished=false;
-  const finish=()=>{if(finished)return;finished=true;if(onDone)onDone()};
+  const finish=()=>{
+    if(finished)return;
+    finished=true;
+    clearSpeechTimer();
+    const idx=activeUtterances.indexOf(u);
+    if(idx>=0)activeUtterances.splice(idx,1);
+    if(onDone)setTimeout(onDone,280);
+  };
   u.onend=finish;
   u.onerror=finish;
-  speechSynthesis.speak(u);
-  // Safety timeout in case iOS Safari misses onend
-  const maxWait=Math.max(4000,text.length*110);
-  setTimeout(finish,maxWait);
+  try{speechSynthesis.speak(u);}catch(e){finish();return;}
+
+  // Extend safety deadline if iOS Safari is still speaking
+  const checkSpeech=()=>{
+    if(finished)return;
+    if(speechSynthesis.speaking||speechSynthesis.pending){
+      speechTimer=setTimeout(checkSpeech,1500);
+    }else{
+      finish();
+    }
+  };
+  const initialWait=Math.max(4500,text.length*115);
+  speechTimer=setTimeout(checkSpeech,initialWait);
 }
 
 function stopRecognition(){
   if(recognition){
-    try{recognition.onresult=null;recognition.onerror=null;recognition.onend=null;recognition.stop();}catch(e){}
+    try{recognition.onstart=null;recognition.onresult=null;recognition.onerror=null;recognition.onend=null;recognition.abort();}catch(e){}
+    try{recognition.stop();}catch(e){}
     recognition=null;
   }
 }
@@ -156,8 +183,11 @@ function stopVoiceAssistant(){
   voiceActive=false;
   voiceStep=0;
   awaitingListen=false;
+  listenRetryCount=0;
+  clearSpeechTimer();
   stopRecognition();
-  if("speechSynthesis" in window)speechSynthesis.cancel();
+  activeUtterances.length=0;
+  if("speechSynthesis" in window){try{speechSynthesis.cancel();}catch(e){}}
   updateVoiceUI("Stopped","Voice assistant stopped.","","","",false);
   $("voiceStatus").textContent="Tap Start Voice Assistant to begin again.";
 }
@@ -165,7 +195,7 @@ function stopVoiceAssistant(){
 function startVoiceAssistant(){
   stopVoiceAssistant();
   if(!SpeechRecognition){
-    updateVoiceUI("Unavailable","Voice recognition is not supported in this browser.","", "","Use manual buttons below",false);
+    updateVoiceUI("Unavailable","Voice recognition is not supported in this browser.","","","Use manual buttons below",false);
     $("voiceStatus").textContent="Safari or Chrome with SpeechRecognition support is required. All manual buttons remain available.";
     return;
   }
@@ -176,6 +206,7 @@ function startVoiceAssistant(){
 function askWeatherStep(){
   if(!voiceActive)return;
   voiceStep=1;
+  listenRetryCount=0;
   const q="Would you like me to read the weather?";
   updateVoiceUI("Step 1 of 3 · Weather",q,"","speaking","Speaking…",false);
   $("voiceStatus").textContent="Say \"Yes\" to hear the weather briefing, or \"No\" to continue.";
@@ -185,6 +216,7 @@ function askWeatherStep(){
 function askAppStep(){
   if(!voiceActive)return;
   voiceStep=2;
+  listenRetryCount=0;
   const q="Would you like Spotify or Google Maps?";
   updateVoiceUI("Step 2 of 3 · App Choice",q,"","speaking","Speaking…",false);
   $("voiceStatus").textContent="Say \"Spotify\" or \"Google Maps\".";
@@ -194,6 +226,7 @@ function askAppStep(){
 function askDestinationStep(){
   if(!voiceActive)return;
   voiceStep=3;
+  listenRetryCount=0;
   const q="Where would you like to go?";
   updateVoiceUI("Step 3 of 3 · Destination",q,"","speaking","Speaking…",false);
   $("voiceStatus").textContent="Say a saved destination (Home, Spiced Barna, Stop, Stop 2, Ericsson Campus, City Centre) or just say \"Maps\".";
@@ -207,8 +240,9 @@ function attemptListen(){
   try{
     recognition=new SpeechRecognition();
     recognition.lang="en-IE";
+    recognition.continuous=false;
     recognition.interimResults=false;
-    recognition.maxAlternatives=1;
+    recognition.maxAlternatives=3;
     let gotResult=false;
 
     recognition.onstart=()=>{
@@ -218,20 +252,36 @@ function attemptListen(){
 
     recognition.onresult=e=>{
       gotResult=true;
-      const transcript=(e.results&&e.results[0]&&e.results[0][0]&&e.results[0][0].transcript||"").trim();
+      const res=e.results&&e.results[0];
+      let transcript="";
+      if(res){
+        for(let i=0;i<res.length;i++){
+          const cand=(res[i]&&res[i].transcript||"").trim();
+          if(cand){transcript=cand;break;}
+        }
+      }
       updateVoiceUI(null,null,`Heard: "${transcript}"`,"","Processing…",false);
       handleVoiceTranscript(transcript);
     };
 
     recognition.onerror=err=>{
       if(!voiceActive)return;
+      const code=err&&err.error||"";
+      if((code==="no-speech"||code==="aborted"||code==="network")&&listenRetryCount<1){
+        listenRetryCount++;
+        updateVoiceUI(null,null,null,"listening","Retrying mic…",true);
+        setTimeout(()=>{if(voiceActive&&!recognition)attemptListen();},450);
+        return;
+      }
       awaitingListen=true;
-      const msg=err&&err.error==="not-allowed"?"Microphone permission required. Tap Listen to try again.":"Tap Listen to answer.";
+      recognition=null;
+      const msg=code==="not-allowed"?"Microphone permission required. Tap Listen to try again.":"Tap Listen to answer.";
       updateVoiceUI(null,null,null,"",msg,true);
-      $("voiceStatus").textContent="iOS Safari may require a tap between questions. Tap Listen to speak.";
+      $("voiceStatus").textContent="Bluetooth/Safari mic paused. Tap Listen to speak.";
     };
 
     recognition.onend=()=>{
+      recognition=null;
       if(!voiceActive||gotResult)return;
       awaitingListen=true;
       updateVoiceUI(null,null,null,"","Tap Listen to answer",true);
@@ -239,6 +289,7 @@ function attemptListen(){
 
     recognition.start();
   }catch(e){
+    recognition=null;
     awaitingListen=true;
     updateVoiceUI(null,null,null,"","Tap Listen to answer",true);
     $("voiceStatus").textContent="Safari blocked automatic listening. Tap Listen to speak.";
@@ -247,7 +298,9 @@ function attemptListen(){
 
 function manualListen(){
   if(!voiceActive)return;
-  if("speechSynthesis" in window)speechSynthesis.cancel();
+  listenRetryCount=0;
+  clearSpeechTimer();
+  if("speechSynthesis" in window){try{speechSynthesis.cancel();}catch(e){}}
   attemptListen();
 }
 
@@ -256,13 +309,11 @@ function matchSavedDestination(transcript){
   const norm=clean(transcript);
   if(!norm)return null;
 
-  // Exact or substring match against saved place names
   const sorted=[...PLACE_NAMES].sort((a,b)=>b.length-a.length);
   for(const name of sorted){
     const n=clean(name);
     if(norm===n||norm.includes(n)||n.includes(norm)&&norm.length>=4)return name;
   }
-  // Common spoken aliases
   if(/\bstop two\b|\bstop 2\b|\bstop to\b|\byour stop two\b|\byour stop 2\b/.test(norm))return "Stop 2";
   if(/\bstop one\b|\bstop 1\b|\bstop\b|\byour stop\b/.test(norm))return "Stop";
   if(/\bbarna\b|\bspiced\b/.test(norm))return "Spiced Barna";
