@@ -649,7 +649,7 @@
               return;
             }
             showToast(`Opening Google Maps to ${name} (${code})`);
-            const url = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(code) + '&travelmode=driving';
+            const url = 'comgooglemaps://?daddr=' + encodeURIComponent(code) + '&directionsmode=driving';
             window.location.href = url;
           }
         });
@@ -657,12 +657,15 @@
 
       document.getElementById('openSpotifyBtn').addEventListener('click', () => {
         showToast('Opening Spotify...');
-        window.location.href = 'https://open.spotify.com/';
+        window.location.href = 'spotify://';
+        setTimeout(() => {
+          if (!document.hidden) window.location.href = 'https://open.spotify.com/';
+        }, 900);
       });
 
       document.getElementById('openMapsBtn').addEventListener('click', () => {
         showToast('Opening Google Maps...');
-        window.location.href = 'https://www.google.com/maps/';
+        window.location.href = 'comgooglemaps://';
       });
 
       manageToggle.addEventListener('change', () => {
