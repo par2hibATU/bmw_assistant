@@ -637,35 +637,6 @@
       // ---------- 6) Destinations, Spotify, Google Maps & Manage Toggle ----------
       const manageToggle = document.getElementById('manageToggle');
 
-      // Helper to launch the native Google Maps app on iOS/Android, with web fallback
-      function openGoogleMapsApp(query) {
-        const encoded = encodeURIComponent(query || '');
-        const ua = navigator.userAgent || '';
-        const isIOS = /iPad|iPhone|iPod/.test(ua);
-        const isAndroid = /Android/i.test(ua);
-
-        const webUrl = encoded
-          ? `https://www.google.com/maps/search/?api=1&query=${encoded}`
-          : 'https://www.google.com/maps';
-
-        if (isIOS) {
-          const appUrl = encoded
-            ? `comgooglemaps://?q=${encoded}&directionsmode=driving`
-            : 'comgooglemaps://';
-          window.location.href = appUrl;
-          setTimeout(() => {
-            if (!document.hidden) window.location.href = webUrl;
-          }, 900);
-        } else if (isAndroid) {
-          const intentUrl = encoded
-            ? `intent://maps.google.com/maps?q=${encoded}#Intent;scheme=https;package=com.google.android.apps.maps;end`
-            : 'intent://maps.google.com/maps#Intent;scheme=https;package=com.google.android.apps.maps;end';
-          window.location.href = intentUrl;
-        } else {
-          window.open(webUrl, '_blank', 'noopener,noreferrer');
-        }
-      }
-
       document.querySelectorAll('.dest-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const name = btn.dataset.dest;
@@ -673,8 +644,9 @@
           if (manageToggle.checked) {
             showToast(`Manage mode: "${name}" (${code}) selected`);
           } else {
-            showToast(`Opening ${name} (${code}) in Google Maps app`);
-            openGoogleMapsApp(`${name} ${code} Galway Ireland`);
+            showToast(`Navigating to ${name} (${code})`);
+            const q = encodeURIComponent(`${name} ${code} Galway Ireland`);
+            window.open(`https://www.google.com/maps/search/?api=1&query=${q}`, '_blank', 'noopener,noreferrer');
           }
         });
       });
@@ -685,8 +657,8 @@
       });
 
       document.getElementById('openMapsBtn').addEventListener('click', () => {
-        showToast('Opening Google Maps app...');
-        openGoogleMapsApp('');
+        showToast('Opening Google Maps...');
+        window.open('https://www.google.com/maps', '_blank', 'noopener,noreferrer');
       });
 
       manageToggle.addEventListener('change', () => {
