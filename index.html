@@ -640,25 +640,32 @@
       document.querySelectorAll('.dest-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const name = btn.dataset.dest;
-          const code = btn.dataset.code;
+          const code = (btn.dataset.code || '').trim();
           if (manageToggle.checked) {
             showToast(`Manage mode: "${name}" (${code}) selected`);
           } else {
-            showToast(`Navigating to ${name} (${code})`);
-            const q = encodeURIComponent(`${name} ${code} Galway Ireland`);
-            window.open(`https://www.google.com/maps/search/?api=1&query=${q}`, '_blank', 'noopener,noreferrer');
+            if (!code) {
+              showToast(`Add an Eircode or address for ${name} first.`);
+              return;
+            }
+            showToast(`Opening Google Maps to ${name} (${code})`);
+            const url = 'comgooglemaps://?daddr=' + encodeURIComponent(code) + '&directionsmode=driving';
+            window.location.href = url;
           }
         });
       });
 
       document.getElementById('openSpotifyBtn').addEventListener('click', () => {
         showToast('Opening Spotify...');
-        window.open('https://open.spotify.com', '_blank', 'noopener,noreferrer');
+        window.location.href = 'spotify://';
+        setTimeout(() => {
+          if (!document.hidden) window.location.href = 'https://open.spotify.com/';
+        }, 900);
       });
 
       document.getElementById('openMapsBtn').addEventListener('click', () => {
         showToast('Opening Google Maps...');
-        window.open('https://www.google.com/maps', '_blank', 'noopener,noreferrer');
+        window.location.href = 'comgooglemaps://';
       });
 
       manageToggle.addEventListener('change', () => {
