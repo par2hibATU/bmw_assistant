@@ -265,16 +265,25 @@
 
     <!-- 4) Voice Assistant Control Card -->
     <section class="glass-card rounded-2xl p-4 flex flex-col items-center gap-3">
-      <button
-        id="startVoiceBtn"
-        type="button"
-        class="btn-voice-red w-full py-3.5 px-4 rounded-full text-white font-bold text-[14px] tracking-wide flex items-center justify-center gap-2"
-      >
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a1 1 0 10-2 0 3 3 0 01-6 0 1 1 0 10-2 0 5 5 0 004 4.9V19H9a1 1 0 100 2h6a1 1 0 100-2h-2v-3.1A5 5 0 0017 11z"/>
-        </svg>
-        <span id="startVoiceText">START VOICE ASSISTANT</span>
-      </button>
+      <div class="flex items-center gap-2 w-full">
+        <button
+          id="startVoiceBtn"
+          type="button"
+          class="btn-voice-red flex-1 py-3.5 px-4 rounded-full text-white font-bold text-[14px] tracking-wide flex items-center justify-center gap-2"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a1 1 0 10-2 0 3 3 0 01-6 0 1 1 0 10-2 0 5 5 0 004 4.9V19H9a1 1 0 100 2h6a1 1 0 100-2h-2v-3.1A5 5 0 0017 11z"/>
+          </svg>
+          <span id="startVoiceText">START VOICE ASSISTANT</span>
+        </button>
+        <button
+          id="stopVoiceBtn"
+          type="button"
+          class="hidden py-3.5 px-4 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-[13px] transition active:scale-[0.98]"
+        >
+          Stop
+        </button>
+      </div>
 
       <!-- Animated Waveform Bar -->
       <div id="waveformContainer" class="flex items-center justify-center gap-[3px] h-7 w-full px-2" aria-hidden="true"></div>
@@ -286,7 +295,7 @@
       <button
         id="listenBtn"
         type="button"
-        class="w-full py-2.5 px-4 rounded-xl bg-emerald-900/55 hover:bg-emerald-800/65 border border-emerald-500/35 text-emerald-200 font-semibold text-[13px] flex items-center justify-center gap-2 transition active:scale-[0.985]"
+        class="hidden w-full py-2.5 px-4 rounded-xl bg-emerald-900/55 hover:bg-emerald-800/65 border border-emerald-500/35 text-emerald-200 font-semibold text-[13px] flex items-center justify-center gap-2 transition active:scale-[0.985]"
       >
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a1 1 0 10-2 0 3 3 0 01-6 0 1 1 0 10-2 0 5 5 0 004 4.9V19H9a1 1 0 100 2h6a1 1 0 100-2h-2v-3.1A5 5 0 0017 11z"/>
@@ -294,326 +303,375 @@
         <span id="listenBtnText">Listen</span>
       </button>
 
-      <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
-        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <!-- Live Voice Transcript & Prompt Box -->
+      <div id="voiceBox" class="hidden w-full rounded-xl bg-black/35 border border-white/10 p-3 text-left">
+        <div id="voiceStepLabel" class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Ready</div>
+        <div id="voicePrompt" class="text-[13px] font-semibold text-white mt-1"></div>
+        <div id="voiceHeard" class="text-[12px] text-emerald-400 mt-1 min-h-[16px]"></div>
+        <div class="flex items-center gap-1.5 text-[11px] text-slate-300 mt-1.5">
+          <span id="voiceDot" class="w-2 h-2 rounded-full bg-slate-400 inline-block"></span>
+          <span id="voiceStateText">Idle</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 text-[11px] text-slate-400 text-center">
+        <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="9"/>
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/>
         </svg>
-        <span id="voiceStatusText">Step 1 of 3 · Ready: Tap to start</span>
+        <span id="voiceStatusText">On iPhone Safari, if automatic listening pauses between questions, tap Listen.</span>
       </div>
     </section>
 
     <!-- 5) Galway Weather Card -->
-    <section class="glass-card rounded-2xl p-4 flex flex-col gap-3">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <!-- Partly cloudy icon -->
-          <div class="w-11 h-11 rounded-xl bg-amber-400/10 border border-amber-300/20 flex items-center justify-center shrink-0">
-            <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none">
-              <circle cx="12" cy="12" r="5" fill="#fbbf24"/>
-              <path d="M11 23h12a4.5 4.5 0 00.5-8.97A6 6 0 0012.2 12a4 4 0 00-1.2 11z" fill="#e2e8f0"/>
-            </svg>
-          </div>
-          <span id="weatherTemp" class="text-[28px] font-bold text-white leading-none">11°C</span>
-        </div>
-        <div class="text-right min-w-0">
-          <p id="weatherSummary" class="text-[13px] font-semibold text-white truncate">Mainly clear • Galway</p>
-          <p id="weatherMeta" class="text-[11px] text-slate-300/85 mt-0.5">Feels like 10° • Rain 15% • Wind 18 km/h</p>
-        </div>
-      </div>
+      // ---------- 4) Interactive Voice Assistant Sequence (Exact Flow from index (2)_2.html) ----------
+      const PLACE_NAMES = ['Home', 'Barna Restaurant', 'Old shop', 'New shop', 'Ericsson Campus', 'City Centre'];
+      const DEFAULT_PLACES = {
+        'Home': 'H91-T8W3',
+        'Barna Restaurant': 'H91-Y326',
+        'Old shop': 'H91-A588',
+        'New shop': 'H91-YHH0',
+        'Ericsson Campus': 'N37-PV44',
+        'City Centre': 'Eyre Square, Galway'
+      };
+      let latestBriefing = 'Galway weather briefing: 11 degrees Celsius, mainly clear, feels like 10, rain chance 15 percent, wind 18 kilometers per hour. No active warnings for County Galway.';
 
-      <!-- Amber Warning Banner -->
-      <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-950/50 border border-amber-500/35 text-amber-200 text-[11px] font-medium">
-        <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2L1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/>
-        </svg>
-        <span id="weatherWarning">No active warnings for County Galway · Settled conditions</span>
-      </div>
-
-      <!-- Weather Actions -->
-      <div class="grid grid-cols-2 gap-2.5">
-        <button
-          id="refreshWeatherBtn"
-          type="button"
-          class="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-[12px] font-semibold flex items-center justify-center gap-1.5 transition active:scale-[0.98]"
-        >
-          <svg id="refreshIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.64 18.36A9 9 0 0019 12M18.36 5.64A9 9 0 005 12"/>
-          </svg>
-          Refresh
-        </button>
-        <button
-          id="speakBriefingBtn"
-          type="button"
-          class="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-[12px] font-semibold flex items-center justify-center gap-1.5 transition active:scale-[0.98]"
-        >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2a4.5 4.5 0 00-2.5-4.03v8.05A4.49 4.49 0 0016.5 12zM14 3.23v2.06a7 7 0 010 13.42v2.06a9 9 0 000-17.54z"/>
-          </svg>
-          Speak briefing
-        </button>
-      </div>
-    </section>
-
-    <!-- 6) Saved Destinations 2-Column Grid + Quick Launch + Manage Toggle -->
-    <section class="glass-card rounded-2xl p-4 flex flex-col gap-3">
-      <div class="grid grid-cols-2 gap-2.5" id="destinationsGrid">
-        <button type="button" data-dest="Home" data-code="H91-T8W3" class="dest-btn text-left p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center gap-2.5 transition active:scale-[0.98]">
-          <span class="text-base shrink-0">🏠</span>
-          <span class="min-w-0">
-            <span class="block text-[12px] font-semibold text-white truncate">Home</span>
-            <span class="block text-[10px] text-slate-400">H91-T8W3</span>
-          </span>
-        </button>
-
-        <button type="button" data-dest="Barna Restaurant" data-code="H91-Y326" class="dest-btn text-left p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center gap-2.5 transition active:scale-[0.98]">
-          <span class="text-base shrink-0">🍴</span>
-          <span class="min-w-0">
-            <span class="block text-[12px] font-semibold text-white truncate">Barna Restaurant</span>
-            <span class="block text-[10px] text-slate-400">H91-Y326</span>
-          </span>
-        </button>
-
-        <button type="button" data-dest="Old shop" data-code="H91-A588" class="dest-btn text-left p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center gap-2.5 transition active:scale-[0.98]">
-          <span class="text-base shrink-0">🏪</span>
-          <span class="min-w-0">
-            <span class="block text-[12px] font-semibold text-white truncate">Old shop</span>
-            <span class="block text-[10px] text-slate-400">H91-A588</span>
-          </span>
-        </button>
-
-        <button type="button" data-dest="New shop" data-code="H91-YHH0" class="dest-btn text-left p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center gap-2.5 transition active:scale-[0.98]">
-          <span class="text-base shrink-0">🛒</span>
-          <span class="min-w-0">
-            <span class="block text-[12px] font-semibold text-white truncate">New shop</span>
-            <span class="block text-[10px] text-slate-400">H91-YHH0</span>
-          </span>
-        </button>
-
-        <button type="button" data-dest="Ericsson Campus" data-code="N37-PV44" class="dest-btn text-left p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center gap-2.5 transition active:scale-[0.98]">
-          <span class="text-base shrink-0">🏢</span>
-          <span class="min-w-0">
-            <span class="block text-[12px] font-semibold text-white truncate">Ericsson Campus</span>
-            <span class="block text-[10px] text-slate-400">N37-PV44</span>
-          </span>
-        </button>
-
-        <button type="button" data-dest="City Centre" data-code="Eyre Square" class="dest-btn text-left p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center gap-2.5 transition active:scale-[0.98]">
-          <span class="text-base shrink-0">🏙️</span>
-          <span class="min-w-0">
-            <span class="block text-[12px] font-semibold text-white truncate">City Centre</span>
-            <span class="block text-[10px] text-slate-400">Eyre Square</span>
-          </span>
-        </button>
-      </div>
-
-      <!-- Open Spotify & Open Google Maps -->
-      <div class="grid grid-cols-2 gap-2.5 pt-0.5">
-        <button
-          id="openSpotifyBtn"
-          type="button"
-          class="py-2.5 px-3 rounded-xl bg-[#168f48] hover:bg-[#1aa352] border border-emerald-400/25 text-white text-[12px] font-semibold flex items-center justify-center gap-2 transition active:scale-[0.98]"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm4.58 14.42a.75.75 0 01-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.15a.75.75 0 11-.34-1.46c4.58-1.05 8.5-.6 11.67 1.33a.75.75 0 01.25 1.03zm1.22-2.72a.94.94 0 01-1.29.31c-3.23-1.99-8.15-2.57-11.97-1.41a.94.94 0 11-.55-1.8c4.37-1.33 9.79-.68 13.5 1.61a.94.94 0 01.31 1.29zm.1-2.83C14.03 8.57 7.64 8.36 3.94 9.48a1.12 1.12 0 11-.65-2.15c4.25-1.29 11.31-1.04 15.77 1.61a1.12 1.12 0 11-1.16 1.93z"/>
-          </svg>
-          Open Spotify
-        </button>
-
-        <button
-          id="openMapsBtn"
-          type="button"
-          class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-[12px] font-semibold flex items-center justify-center gap-2 transition active:scale-[0.98]"
-        >
-          <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/>
-          </svg>
-          Open Google Maps
-        </button>
-      </div>
-
-      <!-- Manage Saved Destinations Toggle Row -->
-      <div class="flex items-center justify-between pt-2 mt-0.5 border-t border-white/10">
-        <span class="text-[12px] font-medium text-slate-300">Manage saved destinations</span>
-        <div class="relative inline-flex items-center">
-          <input id="manageToggle" type="checkbox" class="toggle-checkbox sr-only" />
-          <label for="manageToggle" class="toggle-label w-10 h-[22px] bg-slate-600/70 rounded-full cursor-pointer transition-colors relative block p-[2px]">
-            <span class="toggle-dot block w-[18px] h-[18px] bg-white rounded-full shadow transition-transform"></span>
-          </label>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Non-blocking Toast Message Box (replaces alert/confirm) -->
-  <div
-    id="toast"
-    role="status"
-    aria-live="polite"
-    class="toast-exit fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[400px] px-4 py-3 rounded-xl bg-slate-900/95 border border-white/15 shadow-2xl text-[12px] font-medium text-white flex items-center gap-2.5 transition-all duration-250 backdrop-blur-md"
-  >
-    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-    <span id="toastText">Ready.</span>
-  </div>
-
-  <script>
-    (function () {
-      // ---------- Toast Notification Helper ----------
-      const toastEl = document.getElementById('toast');
-      const toastTextEl = document.getElementById('toastText');
-      let toastTimer = null;
-
-      function showToast(message) {
-        toastTextEl.textContent = message;
-        toastEl.classList.remove('toast-exit');
-        toastEl.classList.add('toast-enter');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toastEl.classList.remove('toast-enter');
-          toastEl.classList.add('toast-exit');
-        }, 2800);
-      }
-
-      // ---------- Speech Synthesis Helper ----------
-      function speakText(text) {
-        try {
-          if (!('speechSynthesis' in window)) return;
-          window.speechSynthesis.cancel();
-          const utterance = new SpeechSynthesisUtterance(text);
-          utterance.lang = 'en-IE';
-          utterance.rate = 1;
-          utterance.pitch = 1;
-          window.speechSynthesis.speak(utterance);
-        } catch (err) {
-          console.warn('Speech synthesis unavailable:', err);
+      function navigateTo(name) {
+        const d = (DEFAULT_PLACES[name] || '').trim();
+        if (!d) {
+          showToast(`No Eircode found for ${name}.`);
+          return;
         }
+        showToast(`Opening Google Maps to ${name} (${d})`);
+        window.location.href = 'comgooglemaps://?daddr=' + encodeURIComponent(d) + '&directionsmode=driving';
       }
 
-      // ---------- Car-Only Image Dataset (NO people; Image (7).jpg excluded) ----------
-      const carSlides = [
-        { src: 'Image (6).jpg', label: 'Salthill Street · Galway' },
-        { src: 'Image (8).jpg', label: 'Front View · 182-G-3382' },
-        { src: 'Image (11).jpg', label: 'Mountain Pass · Galway' },
-        { src: 'image (12).jpg', label: 'Galway Coast · 182-G-3382' },
-        { src: 'Image (13).jpg', label: 'Dusk Road · Galway' }
-      ];
-
-      // ---------- 1) Fixed Background Slideshow (every 2.8 seconds) ----------
-      const bgSlides = [
-        document.getElementById('bgSlide0'),
-        document.getElementById('bgSlide1'),
-        document.getElementById('bgSlide2'),
-        document.getElementById('bgSlide3'),
-        document.getElementById('bgSlide4')
-      ];
-      let bgIndex = 0;
-
-      setInterval(() => {
-        bgSlides[bgIndex].classList.remove('active');
-        bgIndex = (bgIndex + 1) % bgSlides.length;
-        bgSlides[bgIndex].classList.add('active');
-      }, 2800);
-
-      // ---------- 2) Car-Only Photo Carousel (with peeking left/right edges) ----------
-      const activeCarouselImg = document.getElementById('activeCarouselImg');
-      const peekLeftImg = document.getElementById('peekLeftImg');
-      const peekRightImg = document.getElementById('peekRightImg');
-      const carouselBadge = document.getElementById('carouselBadge');
-      const dots = document.querySelectorAll('.carousel-dot');
-      let currentSlide = 0;
-
-      function updateCarousel(index) {
-        const total = carSlides.length;
-        currentSlide = (index + total) % total;
-        const leftIndex = (currentSlide - 1 + total) % total;
-        const rightIndex = (currentSlide + 1) % total;
-
-        activeCarouselImg.src = carSlides[currentSlide].src;
-        peekLeftImg.src = carSlides[leftIndex].src;
-        peekRightImg.src = carSlides[rightIndex].src;
-        carouselBadge.textContent = carSlides[currentSlide].label;
-
-        dots.forEach((dot, i) => {
-          if (i === currentSlide) {
-            dot.classList.remove('w-1.5', 'bg-white/40');
-            dot.classList.add('w-5', 'bg-white');
-          } else {
-            dot.classList.remove('w-5', 'bg-white');
-            dot.classList.add('w-1.5', 'bg-white/40');
-          }
-        });
+      function openGoogleMaps() {
+        showToast('Opening Google Maps...');
+        window.location.href = 'comgooglemaps://';
       }
 
-      document.getElementById('prevSlideBtn').addEventListener('click', () => updateCarousel(currentSlide - 1));
-      document.getElementById('nextSlideBtn').addEventListener('click', () => updateCarousel(currentSlide + 1));
-      dots.forEach((dot) => {
-        dot.addEventListener('click', () => updateCarousel(Number(dot.dataset.dot)));
-      });
+      function openSpotify() {
+        showToast('Opening Spotify...');
+        window.location.href = 'spotify://';
+        setTimeout(() => {
+          if (!document.hidden) window.location.href = 'https://open.spotify.com/';
+        }, 900);
+      }
 
-      // Auto-slide the car-only photo carousel every 2.8 seconds
-      setInterval(() => updateCarousel(currentSlide + 1), 2800);
-
-      // ---------- 3) Animated Audio Waveform Bars ----------
-      const waveformContainer = document.getElementById('waveformContainer');
-      const barHeights = [6, 8, 12, 7, 15, 19, 10, 22, 14, 24, 18, 11, 20, 25, 16, 9, 21, 14, 10, 16, 8, 12, 6];
-      barHeights.forEach((h, i) => {
-        const bar = document.createElement('span');
-        bar.className = 'wave-bar';
-        bar.style.height = `${h}px`;
-        bar.style.animationDelay = `${(i % 7) * 0.08}s`;
-        waveformContainer.appendChild(bar);
-      });
-
-      // ---------- 4) Interactive Voice Assistant Sequence ----------
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       const startVoiceBtn = document.getElementById('startVoiceBtn');
       const startVoiceText = document.getElementById('startVoiceText');
+      const stopVoiceBtn = document.getElementById('stopVoiceBtn');
       const listenBtn = document.getElementById('listenBtn');
       const listenBtnText = document.getElementById('listenBtnText');
+      const voiceBox = document.getElementById('voiceBox');
+      const voiceStepLabel = document.getElementById('voiceStepLabel');
+      const voicePrompt = document.getElementById('voicePrompt');
+      const voiceHeard = document.getElementById('voiceHeard');
+      const voiceDot = document.getElementById('voiceDot');
+      const voiceStateText = document.getElementById('voiceStateText');
       const voiceStatusText = document.getElementById('voiceStatusText');
-      let voiceStep = 0;
-      let isListening = false;
 
-      const steps = [
-        {
-          label: 'Step 1 of 3 • Weather briefing for Galway',
-          speech: 'It is 11 degrees and mainly clear in Galway. No active weather warnings.'
-        },
-        {
-          label: 'Step 2 of 3 • Choose Spotify or Google Maps',
-          speech: 'Would you like to open Spotify or Google Maps?'
-        },
-        {
-          label: 'Step 3 of 3 • Select a saved destination',
-          speech: 'Ready for your destination. Tap Home, Barna Restaurant, Ericsson Campus, or City Centre.'
+      let voiceStep = 0; // 0: idle, 1: weather, 2: app choice, 3: destination
+      let voiceActive = false;
+      let recognition = null;
+      let awaitingListen = false;
+      let speechTimer = null;
+      let listenRetryCount = 0;
+      const activeUtterances = [];
+
+      function clearSpeechTimer() {
+        if (speechTimer) {
+          clearTimeout(speechTimer);
+          speechTimer = null;
         }
-      ];
-
-      function runVoiceStep() {
-        const current = steps[voiceStep];
-        isListening = true;
-        startVoiceBtn.classList.add('listening');
-        waveformContainer.classList.add('waveform-active');
-        startVoiceText.textContent = 'ASSISTANT ACTIVE...';
-        listenBtnText.textContent = 'Listening...';
-        voiceStatusText.textContent = current.label;
-        showToast(current.label);
-        speakText(current.speech);
-
-        setTimeout(() => {
-          isListening = false;
-          startVoiceBtn.classList.remove('listening');
-          waveformContainer.classList.remove('waveform-active');
-          startVoiceText.textContent = 'START VOICE ASSISTANT';
-          listenBtnText.textContent = 'Listen';
-          voiceStep = (voiceStep + 1) % steps.length;
-        }, 2600);
       }
 
-      startVoiceBtn.addEventListener('click', runVoiceStep);
-      listenBtn.addEventListener('click', () => {
-        if (!isListening) runVoiceStep();
-      });
+      function speakText(text, onDone) {
+        clearSpeechTimer();
+        if (!('speechSynthesis' in window)) {
+          if (onDone) setTimeout(onDone, 150);
+          return;
+        }
+        try {
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (e) {}
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-IE';
+        u.rate = 1.05;
+        activeUtterances.push(u);
+        let finished = false;
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          clearSpeechTimer();
+          const idx = activeUtterances.indexOf(u);
+          if (idx >= 0) activeUtterances.splice(idx, 1);
+          if (onDone) setTimeout(onDone, 150);
+        };
+        u.onend = finish;
+        u.onerror = finish;
+        try {
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          finish();
+          return;
+        }
+        const checkSpeech = () => {
+          if (finished) return;
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            speechTimer = setTimeout(checkSpeech, 800);
+          } else {
+            finish();
+          }
+        };
+        speechTimer = setTimeout(checkSpeech, Math.max(3500, text.length * 95));
+      }
+
+      function updateVoiceUI(stepLabel, promptText, heardText, stateMode, stateText, showFallback) {
+        voiceBox.classList.toggle('hidden', !(voiceActive || promptText));
+        if (stepLabel !== null) voiceStepLabel.textContent = stepLabel;
+        if (promptText !== null) voicePrompt.textContent = promptText;
+        if (heardText !== null) voiceHeard.textContent = heardText;
+        if (stateText !== null) voiceStateText.textContent = stateText;
+
+        voiceDot.className = 'w-2 h-2 rounded-full inline-block ' + (
+          stateMode === 'listening' ? 'bg-emerald-400 animate-pulse' :
+          stateMode === 'speaking' ? 'bg-amber-400' : 'bg-slate-400'
+        );
+
+        const isActiveWave = stateMode === 'listening' || stateMode === 'speaking';
+        waveformContainer.classList.toggle('waveform-active', isActiveWave);
+        startVoiceBtn.classList.toggle('listening', stateMode === 'listening');
+
+        listenBtn.classList.toggle('hidden', !showFallback);
+        stopVoiceBtn.classList.toggle('hidden', !voiceActive);
+        startVoiceText.textContent = voiceActive ? '↻ RESTART VOICE ASSISTANT' : 'START VOICE ASSISTANT';
+        listenBtnText.textContent = stateMode === 'listening' ? 'Listening...' : 'Listen';
+      }
+
+      function stopRecognition() {
+        if (recognition) {
+          try {
+            recognition.onresult = null;
+            recognition.onerror = null;
+            recognition.onend = null;
+            recognition.stop();
+          } catch (e) {}
+          recognition = null;
+        }
+      }
+
+      function stopVoiceAssistant() {
+        voiceActive = false;
+        voiceStep = 0;
+        awaitingListen = false;
+        stopRecognition();
+        clearSpeechTimer();
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        updateVoiceUI('Stopped', 'Voice assistant stopped.', '', '', 'Idle', false);
+        voiceStatusText.textContent = 'Tap Start Voice Assistant to begin again.';
+      }
+
+      function startVoiceAssistant() {
+        stopVoiceAssistant();
+        if (!SpeechRecognition) {
+          updateVoiceUI('Unavailable', 'Voice recognition is not supported in this browser.', '', '', 'Use manual buttons below', false);
+          voiceStatusText.textContent = 'Safari or Chrome with SpeechRecognition support is required. All manual buttons remain available.';
+          return;
+        }
+        voiceActive = true;
+        askWeatherStep();
+      }
+
+      function askWeatherStep() {
+        if (!voiceActive) return;
+        voiceStep = 1;
+        listenRetryCount = 0;
+        const q = 'Would you like me to read the weather?';
+        updateVoiceUI('Step 1 of 3 · Weather', q, '', 'speaking', 'Speaking…', false);
+        voiceStatusText.textContent = 'Say "Yes" to hear the weather briefing, or "No" to continue.';
+        speakText(q, () => { if (voiceActive) attemptListen(); });
+      }
+
+      function askAppStep() {
+        if (!voiceActive) return;
+        voiceStep = 2;
+        listenRetryCount = 0;
+        const q = 'Would you like Spotify or Google Maps?';
+        updateVoiceUI('Step 2 of 3 · App Choice', q, '', 'speaking', 'Speaking…', false);
+        voiceStatusText.textContent = 'Say "Spotify" or "Google Maps".';
+        speakText(q, () => { if (voiceActive) attemptListen(); });
+      }
+
+      function askDestinationStep() {
+        if (!voiceActive) return;
+        voiceStep = 3;
+        listenRetryCount = 0;
+        const q = 'Where would you like to go?';
+        updateVoiceUI('Step 3 of 3 · Destination', q, '', 'speaking', 'Speaking…', false);
+        voiceStatusText.textContent = 'Say a saved destination (Home, Barna Restaurant, Old shop, New shop, Ericsson Campus, City Centre) or just say "Maps".';
+        speakText(q, () => { if (voiceActive) attemptListen(); });
+      }
+
+      function attemptListen() {
+        if (!voiceActive || !SpeechRecognition) return;
+        stopRecognition();
+        awaitingListen = true;
+        try {
+          recognition = new SpeechRecognition();
+          recognition.lang = 'en-IE';
+          recognition.continuous = false;
+          recognition.interimResults = false;
+          recognition.maxAlternatives = 3;
+          let gotResult = false;
+
+          recognition.onstart = () => {
+            awaitingListen = false;
+            updateVoiceUI(null, null, '', 'listening', 'Listening…', false);
+          };
+
+          recognition.onresult = (e) => {
+            gotResult = true;
+            listenRetryCount = 0;
+            const res = e.results && e.results[0];
+            let transcript = '';
+            if (res) {
+              for (let i = 0; i < res.length; i++) {
+                const cand = (res[i] && res[i].transcript || '').trim();
+                if (cand) {
+                  transcript = cand;
+                  break;
+                }
+              }
+            }
+            updateVoiceUI(null, null, `Heard: "${transcript}"`, '', 'Processing…', false);
+            handleVoiceTranscript(transcript);
+          };
+
+          recognition.onerror = (err) => {
+            if (!voiceActive) return;
+            const code = (err && err.error) || '';
+            if ((code === 'no-speech' || code === 'aborted' || code === 'network') && listenRetryCount < 1) {
+              listenRetryCount++;
+              recognition = null;
+              updateVoiceUI(null, null, null, 'listening', 'Retrying mic…', true);
+              setTimeout(() => { if (voiceActive && !recognition) attemptListen(); }, 250);
+              return;
+            }
+            awaitingListen = true;
+            recognition = null;
+            const msg = code === 'not-allowed' ? 'Microphone permission required. Tap Listen to try again.' : 'Tap Listen to answer.';
+            updateVoiceUI(null, null, null, '', msg, true);
+            voiceStatusText.textContent = 'iOS Safari may require a tap between questions. Tap Listen to speak.';
+          };
+
+          recognition.onend = () => {
+            recognition = null;
+            if (!voiceActive || gotResult) return;
+            awaitingListen = true;
+            updateVoiceUI(null, null, null, '', 'Tap Listen to answer', true);
+          };
+
+          recognition.start();
+        } catch (e) {
+          recognition = null;
+          awaitingListen = true;
+          updateVoiceUI(null, null, null, '', 'Tap Listen to answer', true);
+          voiceStatusText.textContent = 'Safari blocked automatic listening. Tap Listen to speak.';
+        }
+      }
+
+      function manualListen() {
+        if (!voiceActive) return;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        attemptListen();
+      }
+
+      function matchSavedDestination(transcript) {
+        const clean = (t) => t.toLowerCase().replace(/[-_]/g, ' ').replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+        const norm = clean(transcript);
+        if (!norm) return null;
+
+        const sorted = [...PLACE_NAMES].sort((a, b) => b.length - a.length);
+        for (const name of sorted) {
+          const n = clean(name);
+          if (norm === n || norm.includes(n) || (n.includes(norm) && norm.length >= 4)) return name;
+        }
+        if (/\bnew shop\b|\bshop two\b|\bshop 2\b|\bstop two\b|\bstop 2\b|\bstop to\b|\byour stop two\b|\byour stop 2\b/.test(norm)) return 'New shop';
+        if (/\bold shop\b|\bshop one\b|\bshop 1\b|\bshop\b|\bstop one\b|\bstop 1\b|\bstop\b|\byour stop\b/.test(norm)) return 'Old shop';
+        if (/\bbarna restaurant\b|\bbarna\b|\bspiced\b|\brestaurant\b/.test(norm)) return 'Barna Restaurant';
+        if (/\bericsson\b|\bcampus\b/.test(norm)) return 'Ericsson Campus';
+        if (/\bcity centre\b|\bcity center\b|\beyre square\b|\bgalway city\b/.test(norm)) return 'City Centre';
+        if (/\bhome\b|\bhouse\b/.test(norm)) return 'Home';
+        return null;
+      }
+
+      function handleVoiceTranscript(raw) {
+        if (!voiceActive) return;
+        const text = raw.toLowerCase();
+
+        if (voiceStep === 1) {
+          if (/\b(yes|yeah|yep|sure|please|read|go ahead|okay|ok)\b/.test(text)) {
+            const briefing = latestBriefing || 'Weather briefing is still loading. Please try Refresh weather.';
+            updateVoiceUI('Step 1 of 3 · Reading Weather', briefing, `Heard: "${raw}"`, 'speaking', 'Reading weather briefing…', false);
+            voiceStatusText.textContent = 'Reading the latest weather briefing, then asking about Spotify or Google Maps.';
+            speakText(briefing, () => {
+              if (voiceActive) askAppStep();
+            });
+            return;
+          }
+          if (/\b(no|nope|nah|skip|next|not now)\b/.test(text)) {
+            askAppStep();
+            return;
+          }
+          updateVoiceUI('Step 1 of 3 · Weather', 'Please say Yes or No.', `Heard: "${raw}"`, '', 'Tap Listen or retry', true);
+          return;
+        }
+
+        if (voiceStep === 2) {
+          if (/\b(spotify|music|songs?)\b/.test(text)) {
+            voiceActive = false;
+            voiceStep = 0;
+            updateVoiceUI('Done · Spotify', 'Opening Spotify…', `Heard: "${raw}"`, '', 'Opening Spotify', false);
+            openSpotify();
+            return;
+          }
+          if (/\b(google maps?|maps?|navigation|navigate|directions?)\b/.test(text)) {
+            askDestinationStep();
+            return;
+          }
+          updateVoiceUI('Step 2 of 3 · App Choice', 'Please say Spotify or Google Maps.', `Heard: "${raw}"`, '', 'Tap Listen or retry', true);
+          return;
+        }
+
+        if (voiceStep === 3) {
+          const isJustMaps = /\b(just maps?|google maps?|maps?|open maps?)\b/.test(text);
+          const matched = isJustMaps ? null : matchSavedDestination(raw);
+          voiceActive = false;
+          voiceStep = 0;
+          if (isJustMaps) {
+            updateVoiceUI('Done · Google Maps', 'Opening Google Maps…', `Heard: "${raw}"`, '', 'Opening Google Maps', false);
+            voiceStatusText.textContent = 'Opening Google Maps without a preset destination.';
+            openGoogleMaps();
+          } else if (matched) {
+            updateVoiceUI('Done · Google Maps', `Opening Google Maps to ${matched} (${DEFAULT_PLACES[matched]})…`, `Heard: "${raw}"`, '', 'Opening Google Maps', false);
+            voiceStatusText.textContent = `Matched saved destination: ${matched}.`;
+            navigateTo(matched);
+          } else {
+            updateVoiceUI('Done · Google Maps', 'No saved destination matched. Opening Google Maps…', `Heard: "${raw}"`, '', 'Opening Google Maps', false);
+            voiceStatusText.textContent = 'No matching saved destination found. Opening Google Maps without a preset destination.';
+            openGoogleMaps();
+          }
+        }
+      }
+
+      startVoiceBtn.addEventListener('click', startVoiceAssistant);
+      stopVoiceBtn.addEventListener('click', stopVoiceAssistant);
+      listenBtn.addEventListener('click', manualListen);
 
       // ---------- 5) Weather Actions ----------
       const refreshWeatherBtn = document.getElementById('refreshWeatherBtn');
