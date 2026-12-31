@@ -2,8 +2,9 @@
   "name": "Parthib's BMW Assistant",
   "short_name": "BMW Assistant",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#101318",
   "theme_color": "#101318",
-  "description": "A personal driving companion for Parthib's BMW."
+  "description": "Weather briefing, saved navigation destinations and quick access to Spotify and Google Maps."
 }
